@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-pal="lavender">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>واشو: ساعتين</title>
+<meta name="description" content="مشوار المغسلة بياخد ساعتين من يومك. واشو يجيلك البيت أو الشغل ويغسل عربيتك مكانها، ويرجّعهم لك.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--font:'Alexandria',Tahoma,sans-serif}
+body{font-weight:400;font-size:17px}.btn{padding-top:0;font-size:18px;font-weight:700}
+#ride{height:720svh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.say{position:absolute;inset:0 clamp(18px,5vw,72px) 0 auto;width:min(41vw,780px);display:grid;align-content:center;justify-items:start;visibility:hidden}
+.say:first-of-type{visibility:visible}
+.say h1,.say h2{font-size:clamp(48px,min(6.5vw,12.4svh),108px);line-height:1.22;letter-spacing:-.01em}
+.say p{font-size:clamp(17px,1.45vw,21px);max-width:27em;margin-top:18px;line-height:1.75}
+.say small{font-size:14px;margin-top:10px}
+.say .btn{margin-top:28px}
+@media(max-width:820px){.say{inset:clamp(84px,12svh,112px) 18px auto;width:auto;align-content:start}.say h1,.say h2{font-size:clamp(42px,13vw,64px)}.say p{margin-top:8px;font-size:17px}.say .btn{margin-top:16px}}
+@media(max-height:500px) and (min-width:821px){.say{padding-top:40px}.say h1,.say h2{font-size:42px}.say p{font-size:16px;margin-top:8px}.say .btn{margin-top:12px;min-height:46px}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><a href="#top" aria-label="واشو"><svg viewBox="-402 -188 482 272" aria-hidden="true"><use href="#logo"/></svg></a><a href="#book">احجز</a></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="logo" fill="none" stroke="currentColor" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"><circle cy="-45" r="48"/><circle cx="-330" cy="-45" r="48"/><path d="M48-45C48 14 10 62-52 64M-282-45C-282 14-320 62-382 64M-92-152V0M-157-62V0H-330M-204-62V0M-251-62V0"/><path d="M0-68V-45L16-36M-330-68V-45L-314-36" stroke-width="11"/><g fill="currentColor" stroke="none"><circle cx="-229" cy="-117" r="15.5"/><circle cx="-179" cy="-117" r="15.5"/><circle cx="-204" cy="-160" r="15.5"/></g></g></defs></svg>
+<main id="top">
+<section id="ride" aria-label="ساعتين المشوار بيرجعوا لك">
+  <div class="pin" id="pin">
+    <canvas id="c" role="img" aria-label="ساعتين حيطة: الأولى بتوقيتك دلوقتي، والتانية بعد ساعتين. مع النزول بيتحولوا لعجلتين موتسيكل واشو"></canvas>
+    <div class="say"><h1>ليك عندنا ساعتين.</h1><p>رايح المغسلة، ومستني دورك، وراجع. واشو يجيلك مكانك ويرجّعهم لك.</p><a class="btn" href="#book">احجز غسلة</a></div>
+    <div class="say"><h2>المشوار بياخد <span id="n">١٢٠</span> دقيقة.</h2><p>طريق، وطابور، وغسيل، ورجوع.</p><small>تقدير لمشوار في يوم زحمة.</small></div>
+    <div class="say"><h2>معانا؟ ولا&nbsp;دقيقة.</h2><p>إحنا اللي بنيجي، والعربية بتتغسل مكانها.</p></div>
+    <div class="say"><h2>ساعتين ليك.</h2><p>غدا مع أهلك، أو ماتش كامل، أو ولا حاجة.</p></div>
+    <div class="say"><h2>خد ساعتينك.</h2><p>قول لنا العربية فين، والباقي علينا.</p><a class="btn" href="#book">احجز غسلة</a></div>
+  </div>
+</section>
+<section class="book" id="book"><div>
+  <form novalidate>
+    <h2>العربية فين؟</h2>
+    <label for="where">المكان<input type="text" id="where" name="where" autocomplete="street-address" placeholder="مثلًا: شارع التسعين، التجمع"></label>
+    <fieldset class="when"><legend>إمتى؟</legend><label><input type="radio" name="when" value="النهارده" checked id="w1"><span>النهارده</span></label><label><input type="radio" name="when" value="بكرة" id="w2"><span>بكرة</span></label><label><input type="radio" name="when" value="ميعاد تاني" id="w3"><span>ميعاد تاني</span></label></fieldset>
+    <button class="btn">احجز غسلة</button><output></output>
+  </form>
+  <svg viewBox="-402 -188 482 272" role="img" aria-label="لوجو واشو" style="width:100%;color:var(--pop)"><use href="#logo"/></svg>
+</div></section>
+</main>
+<script src="shared.js"></script>
+<script src="kit.js"></script>
+<script src="saatein.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

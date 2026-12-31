@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<style>html,body{background:#DFFF3D}</style>
+<style>html,body{background:var(--lime,#DFFF3D)}</style>
 <title>واشو | المغسلة جاية لك</title>
 <meta name="claude:search" content="صفحة هبوط لخدمة واشو Washoo لغسيل العربيات المتنقل بالموتسيكل. فيها هيرو تفاعلي بيتغير حسب مكانك، وعربية تمسحها بنفسك، وخطوات الطلب والسعر ونموذج حجز. ألوانها ليموني وأسود. Mobile car wash landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap">
 <style>
-:root{--lime:#DFFF3D;--ink:#111;--foam:#F3F4EC;--stone:#DFE1D6;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,4.5vw,64px)}
+:root{--pt:clamp(74px,10.5svh,104px);--sm:clamp(26px,3vw,42px);--wd:min(25vw,40svh);--lime:#DFFF3D;--box:#DFFF3D;--ink:#111;--foam:#F3F4EC;--stone:#DFE1D6;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,4.5vw,64px)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:0}
@@ -31,17 +31,17 @@ a{color:inherit}
 .btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
 
 /* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;touch-action:pan-y;color:var(--fg);--fg:#111;transition:color .3s .45s}
-.hero[data-i="1"]{--fg:#DFFF3D}
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;touch-action:pan-y;color:var(--fg);--fg:var(--ink);transition:color .3s .45s}
+.hero[data-i="1"]{--fg:var(--lime)}
 .slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--bg);color:var(--c)}
 .slide.on{visibility:visible;z-index:1}.slide.out{visibility:visible;z-index:2}
-.slide:nth-child(1){--bg:#DFFF3D;--c:#111}.slide:nth-child(2){--bg:#111;--c:#DFFF3D}.slide:nth-child(3){--bg:#F3F4EC;--c:#111}
-.word{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:clamp(92px,13svh,130px);font-weight:700;line-height:1}
-.word small{font-size:clamp(26px,3.2vw,46px);line-height:1.4}
-.word b{font-size:min(27vw,46svh);line-height:1.18;white-space:nowrap}
-.bikebox{position:absolute;z-index:3;left:50%;bottom:clamp(20px,5svh,50px);width:min(50vw,72svh,720px);transform:translateX(-50%);pointer-events:none}
-.bike{animation:ride 1.5s var(--ease) both}
-.bike svg{width:100%;height:auto;overflow:visible}
+.slide:nth-child(1){--bg:var(--lime);--c:var(--ink)}.slide:nth-child(2){--bg:var(--ink);--c:var(--lime)}.slide:nth-child(3){--bg:var(--foam);--c:var(--ink)}
+.word{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:var(--pt);font-weight:700;line-height:1}
+.word small{font-size:var(--sm);line-height:1.35}
+.word b{font-size:var(--wd);line-height:1.1;white-space:nowrap}
+.bikebox{position:absolute;z-index:3;inset-inline:0;top:calc(var(--pt) + var(--sm)*1.35 + var(--wd)*1.16);bottom:clamp(18px,3.5svh,36px);pointer-events:none}
+.bike{height:100%;animation:ride 1.5s var(--ease) both}
+.bike svg{width:100%;height:100%;overflow:visible}
 .wheel{transform-box:fill-box;transform-origin:center;animation:roll 1.5s var(--ease) both}
 @keyframes ride{from{transform:translateX(-110vw)}}
 @keyframes roll{from{transform:rotate(-900deg)}}
@@ -52,7 +52,7 @@ a{color:inherit}
 .say{position:absolute;z-index:5;bottom:clamp(28px,6svh,56px);inset-inline-start:var(--pad);width:min(25vw,330px)}
 .say p{font-weight:700;font-size:clamp(28px,2.9vw,42px);line-height:1.35;margin-bottom:20px}
 .say .btn{background:var(--fg);color:var(--lime)}
-.hero[data-i="1"] .say .btn{color:#111}
+.hero[data-i="1"] .say .btn{color:var(--ink)}
 .tabs{position:absolute;z-index:5;bottom:clamp(28px,6svh,56px);inset-inline-end:var(--pad);display:flex;flex-direction:column;align-items:flex-end}
 .tabs button{all:unset;cursor:pointer;font-weight:700;font-size:20px;min-height:46px;display:flex;align-items:center;gap:12px}
 .tabs button::after{content:"";width:16px;height:16px;border-radius:50%;border:5px solid currentColor;box-sizing:border-box;transition:.35s var(--ease)}
@@ -65,7 +65,7 @@ a{color:inherit}
 .track{margin-top:clamp(44px,5vw,72px);display:grid;gap:14px}
 .track p{font-weight:600;font-size:19px}
 .queue{display:flex;gap:6px;height:clamp(84px,9vw,124px)}
-.queue span{display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--foam);color:#111;font-weight:700;font-size:clamp(14px,1.9vw,24px);transform-origin:right}
+.queue span{display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--foam);color:var(--ink);font-weight:700;font-size:clamp(14px,1.9vw,24px);transform-origin:right}
 .quick{display:flex;align-items:center;gap:22px;margin-top:34px}
 .quick svg{width:clamp(84px,9vw,124px);height:auto;flex:none}
 .quick p{color:var(--lime);font-size:clamp(20px,2.4vw,32px);font-weight:700;line-height:1.5}
@@ -136,8 +136,9 @@ footer .row svg{width:110px;height:auto}
 
 @media(max-width:860px){
  .top{padding-block:20px}.top nav a:not(.keep){display:none}
- .word{padding-top:clamp(84px,16svh,160px)}.word b{font-size:min(37vw,27svh)}.slide+.slide .word b{font-size:min(30vw,27svh);margin-top:.12em}
- .bikebox{width:min(94vw,50svh);bottom:auto;top:calc(clamp(84px,16svh,160px) + 40px + min(33vw,17svh))}
+ .hero{--pt:clamp(84px,13svh,120px);--sm:28px;--wd:min(37vw,27svh)}
+ .slide+.slide .word b{font-size:min(30vw,27svh);line-height:1.35}
+ .bikebox{bottom:216px;inset-inline:16px}
  .say{inset-inline:var(--pad);width:auto;bottom:24px}
  .say p{font-size:28px;margin-bottom:12px}.say .btn{width:100%}.say br{display:none}
  .tabs{flex-direction:row;justify-content:space-between;inset-inline:var(--pad);bottom:152px}
@@ -148,7 +149,7 @@ footer .row svg{width:110px;height:auto}
  .car{width:calc(100% + 24px)}
  .queue{gap:4px}
 }
-@media(max-width:860px) and (max-height:700px){.tabs{bottom:136px}.bikebox{width:min(84vw,45svh)}.say p{font-size:24px}}
+@media(max-width:860px) and (max-height:700px){.tabs{bottom:136px}.bikebox{bottom:192px}.say p{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -157,12 +158,12 @@ footer .row svg{width:110px;height:auto}
 <path id="logo" fill="currentColor" d="M35.2 90 51.57 151.11 67.95 90H103.15L119.52 151.11L135.9 90H171.1L141.62 200H97.42L85.55 155.68L73.67 200H29.47L0 90H35.2ZM295.1 90V200H262.1V193.15C253.34 198.45 243.08 201.5 232.1 201.5C200.06 201.5 174.1 175.53 174.1 143.5C174.1 111.47 200.06 85.5 232.1 85.5C243.08 85.5 253.34 88.55 262.1 93.85V90H295.1ZM597.45 201.5C565.42 201.5 539.45 175.53 539.45 143.5C539.45 111.47 565.42 85.5 597.45 85.5C629.48 85.5 655.45 111.47 655.45 143.5C655.45 175.53 629.48 201.5 597.45 201.5ZM725.45 201.5C693.42 201.5 667.45 175.53 667.45 143.5C667.45 111.47 693.42 85.5 725.45 85.5C757.48 85.5 783.45 111.47 783.45 143.5C783.45 175.53 757.48 201.5 725.45 201.5ZM451.45 36.1V92.65C457.92 89.98 465.01 88.5 472.45 88.5C502.82 88.5 527.45 113.12 527.45 143.5V200H493.45V143.5C493.45 131.9 484.05 122.5 472.45 122.5C460.85 122.5 451.45 131.9 451.45 143.5V200H417.45V36.1H451.45ZM336.6 200.45Q326.82 197.75 318.38 193.14Q309.95 188.53 304.1 182.45L325.47 160.63Q330.87 166.26 338.4 169.41Q345.94 172.56 354.49 172.56Q359.43 172.56 362.02 171.21Q364.61 169.86 364.61 167.38Q364.61 163.78 360.9 161.87Q357.18 159.96 351.22 158.5Q345.26 157.03 338.74 154.9Q332.22 152.76 326.14 149.16Q320.07 145.56 316.36 139.04Q312.65 132.52 312.65 122.39Q312.65 111.82 318.38 103.83Q324.12 95.85 334.47 91.24Q344.81 86.63 358.76 86.63Q372.93 86.63 385.75 91.46Q398.58 96.3 406.45 105.97L384.85 127.79Q379.45 121.72 372.93 119.36Q366.41 116.99 361.01 116.99Q355.84 116.99 353.59 118.46Q351.34 119.92 351.34 122.39Q351.34 125.32 355.05 127.12Q358.76 128.92 364.72 130.38Q370.68 131.84 377.09 134.09Q383.5 136.34 389.47 140.28Q395.43 144.21 399.14 150.74Q402.85 157.26 402.85 167.61Q402.85 184.03 390.25 193.59Q377.66 203.15 356.51 203.15Q346.39 203.15 336.6 200.45ZM693.63 28.15H670.94V4.15H712.04L731.24 75.79L708.06 82.01L693.63 28.15ZM648.49 51.9V75.9H561.49V51.9H648.49ZM232.1 119.5C218.84 119.5 208.1 130.25 208.1 143.5C208.1 156.75 218.84 167.5 232.1 167.5C245.35 167.5 256.1 156.75 256.1 143.5C256.1 130.25 245.35 119.5 232.1 119.5ZM597.45 119.5C584.19 119.5 573.45 130.25 573.45 143.5C573.45 156.75 584.19 167.5 597.45 167.5C610.7 167.5 621.45 156.75 621.45 143.5C621.45 130.25 610.7 119.5 597.45 119.5ZM725.45 119.5C712.19 119.5 701.45 130.25 701.45 143.5C701.45 156.75 712.19 167.5 725.45 167.5C738.7 167.5 749.45 156.75 749.45 143.5C749.45 130.25 738.7 119.5 725.45 119.5Z"/>
 <path id="ar" fill="currentColor" d="M128 166H145V114H179V166H205V114H239V166H260Q263.46 166 264.23 165.23Q265 164.46 265 161V114H299V161Q299 178.54 288.27 189.27Q277.54 200 260 200H127.72Q125.02 237.43 96.42 255.4Q71.57 271 24 271V237Q61.78 237 78.33 226.6Q91.33 218.44 93.55 200H82V198.76C78.13 199.57 74.11 200 70 200C37.97 200 12 174.03 12 142C12 109.97 37.97 84 70 84C102.03 84 128 109.97 128 142V166ZM482 192Q482 235.56 450.42 255.4Q425.57 271 378 271V237Q415.78 237 432.33 226.6Q447.09 217.34 447.95 194.84C440.65 198.15 432.54 200 424 200C391.97 200 366 174.03 366 142C366 109.97 391.97 84 424 84C456.03 84 482 109.97 482 142V192ZM314 46H348V200H314V46ZM70 118C56.75 118 46 128.75 46 142C46 155.25 56.75 166 70 166C83.25 166 94 155.25 94 142C94 128.75 83.25 118 70 118ZM424 118C410.75 118 400 128.75 400 142C400 155.25 410.75 166 424 166C437.25 166 448 155.25 448 142C448 128.75 437.25 118 424 118ZM198 99C189.72 99 183 92.28 183 84C183 75.72 189.72 69 198 69C206.28 69 213 75.72 213 84C213 92.28 206.28 99 198 99ZM246 99C237.72 99 231 92.28 231 84C231 75.72 237.72 69 246 69C254.28 69 261 75.72 261 84C261 92.28 254.28 99 246 99ZM222 61C213.72 61 207 54.28 207 46C207 37.72 213.72 31 222 31C230.28 31 237 37.72 237 46C237 54.28 230.28 61 222 61Z"/>
 <path id="icon" fill="currentColor" d="M191 226C159.52 226 134 200.48 134 169C134 137.52 159.52 112 191 112C222.48 112 248 137.52 248 169C248 200.48 222.48 226 191 226ZM65 226C33.52 226 8 200.48 8 169C8 137.52 33.52 112 65 112C96.48 112 122 137.52 122 169C122 200.48 96.48 226 65 226ZM158.8 55.94H137.43V29.94H178.75L197.86 101.24L172.74 107.96L158.8 55.94ZM115.16 75.6V101.6H29.66V75.6H115.16ZM65 146C52.3 146 42 156.3 42 169C42 181.7 52.3 192 65 192C77.7 192 88 181.7 88 169C88 156.3 77.7 146 65 146ZM191 146C178.3 146 168 156.3 168 169C168 181.7 178.3 192 191 192C203.7 192 214 181.7 214 169C214 156.3 203.7 146 191 146Z"/>
-<g id="whl"><circle r="118" fill="none" stroke="#111" stroke-width="44"/><circle r="84" fill="none" stroke="#C9CBC0" stroke-width="12"/><path d="M0 0V-84M0 0L80-26M0 0L49 68M0 0L-49 68M0 0L-80-26" stroke="#C9CBC0" stroke-width="14"/><circle r="24" fill="#DFFF3D"/></g>
-<g id="body"><path d="M792 372L895 650" stroke="#8B8E83" stroke-width="26" stroke-linecap="round"/><path d="M776 610A128 128 0 0 1 985 552" fill="none" stroke="#DFFF3D" stroke-width="26" stroke-linecap="round"/><path d="M640 716H410" stroke="#8B8E83" stroke-width="24" stroke-linecap="round"/><path d="M540 520H740L712 690Q708 712 684 712H574Q552 712 548 690Z" fill="#111111"/><path d="M560 572H722M564 604H716M568 636H711" stroke="#6A6C63" stroke-width="10"/><path d="M210 478H560V452C600 452 610 384 680 372L800 352L832 440C800 500 760 540 690 546H500C470 512 420 500 335 500C290 500 250 510 214 530Z" fill="#DFFF3D"/><path d="M438 452Q440 424 470 424H560Q590 424 604 440L584 482H438Z" fill="#111111"/><path d="M796 372L764 268H706" fill="none" stroke="#111111" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M764 268L786 214" stroke="#111111" stroke-width="9"/><ellipse cx="792" cy="200" rx="30" ry="19" fill="#111111"/><path d="M806 336H846Q874 336 874 366Q874 398 846 398H822Z" fill="#111111"/><circle cx="858" cy="367" r="26" fill="#DFFF3D"/><rect x="104" y="168" width="330" height="284" rx="34" fill="#DFFF3D"/><rect x="104" y="214" width="330" height="8" fill="#111111"/><rect x="246" y="150" width="46" height="24" rx="8" fill="#111111"/><path d="M150 452V478M390 452V478" stroke="#111111" stroke-width="18"/><circle cx="508" cy="566" r="54" fill="#111111"/><circle cx="508" cy="566" r="44" fill="none" stroke="#DFFF3D" stroke-width="14"/><circle cx="508" cy="566" r="25" fill="none" stroke="#DFFF3D" stroke-width="14"/><circle cx="508" cy="566" r="54" fill="none" stroke="#111111" stroke-width="6"/><svg x="134" y="290" width="270" height="69" viewBox="0 4.2 783.4 199" color="#111"><use href="#logo"/></svg><svg x="664" y="424" width="92" height="75" viewBox="8 29.9 240 196.1" color="#111"><use href="#icon"/></svg></g>
+<g id="whl"><circle style="stroke:var(--ink)" r="118" fill="none" stroke-width="44"/><circle r="84" fill="none" stroke="#C9CBC0" stroke-width="12"/><path d="M0 0V-84M0 0L80-26M0 0L49 68M0 0L-49 68M0 0L-80-26" stroke="#C9CBC0" stroke-width="14"/><circle style="fill:var(--lime)" r="24"/></g>
+<g id="body"><path d="M792 372L895 650" stroke="#8B8E83" stroke-width="26" stroke-linecap="round"/><path style="stroke:var(--lime)" d="M776 610A128 128 0 0 1 985 552" fill="none" stroke-width="26" stroke-linecap="round"/><path d="M640 716H410" stroke="#8B8E83" stroke-width="24" stroke-linecap="round"/><path style="fill:var(--ink)" d="M540 520H740L712 690Q708 712 684 712H574Q552 712 548 690Z"/><path d="M560 572H722M564 604H716M568 636H711" stroke="#6A6C63" stroke-width="10"/><path style="fill:var(--lime)" d="M210 478H560V452C600 452 610 384 680 372L800 352L832 440C800 500 760 540 690 546H500C470 512 420 500 335 500C290 500 250 510 214 530Z"/><path style="fill:var(--ink)" d="M438 452Q440 424 470 424H560Q590 424 604 440L584 482H438Z"/><path style="stroke:var(--ink)" d="M796 372L764 268H706" fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path style="stroke:var(--ink)" d="M764 268L786 214" stroke-width="9"/><ellipse style="fill:var(--ink)" cx="792" cy="200" rx="30" ry="19"/><path style="fill:var(--ink)" d="M806 336H846Q874 336 874 366Q874 398 846 398H822Z"/><circle style="fill:var(--box)" cx="858" cy="367" r="26"/><rect style="fill:var(--box)" x="104" y="168" width="330" height="284" rx="34"/><rect style="fill:var(--ink)" x="104" y="214" width="330" height="8"/><rect style="fill:var(--ink)" x="246" y="150" width="46" height="24" rx="8"/><path style="stroke:var(--ink)" d="M150 452V478M390 452V478" stroke-width="18"/><circle style="fill:var(--ink)" cx="508" cy="566" r="54"/><circle style="stroke:var(--lime)" cx="508" cy="566" r="44" fill="none" stroke-width="14"/><circle style="stroke:var(--lime)" cx="508" cy="566" r="25" fill="none" stroke-width="14"/><circle style="stroke:var(--ink)" cx="508" cy="566" r="54" fill="none" stroke-width="6"/><svg style="color:var(--ink)" x="134" y="290" width="270" height="69" viewBox="0 4.2 783.4 199"><use href="#logo"/></svg><svg style="color:var(--ink)" x="664" y="424" width="92" height="75" viewBox="8 29.9 240 196.1"><use href="#icon"/></svg></g>
 <symbol id="bikefull" viewBox="60 130 1000 670" overflow="visible"><path d="M335 650L560 640" stroke="#8B8E83" stroke-width="26"/><use href="#whl" x="335" y="650"/><use href="#whl" x="895" y="650"/><use href="#body"/></symbol>
 <path id="carshape" d="M70 330Q60 250 130 232L262 214Q340 112 452 104H640Q734 106 822 206L934 226Q1010 240 1014 316V352Q1012 372 990 372H92Q72 370 70 330Z"/>
 <clipPath id="cc"><use href="#carshape"/></clipPath>
-<g id="tyres"><g id="ty"><circle cx="268" cy="368" r="58" fill="none" stroke="#111" stroke-width="34"/><circle cx="268" cy="368" r="40" fill="#DFE1D6"/><path d="M268 334V402M234 368H302M244 344L292 392M292 344L244 392" stroke="#8B8E83" stroke-width="8"/><circle cx="268" cy="368" r="12" fill="#111"/></g><use href="#ty" x="546"/></g>
+<g id="tyres"><g id="ty"><circle style="stroke:var(--ink)" cx="268" cy="368" r="58" fill="none" stroke-width="34"/><circle style="fill:var(--stone)" cx="268" cy="368" r="40"/><path d="M268 334V402M234 368H302M244 344L292 392M292 344L244 392" stroke="#8B8E83" stroke-width="8"/><circle style="fill:var(--ink)" cx="268" cy="368" r="12"/></g><use href="#ty" x="546"/></g>
 </defs></svg>
 
 <header class="hero" id="top" data-i="0">
@@ -172,7 +173,7 @@ footer .row svg{width:110px;height:auto}
   <div class="slide"><div class="word"><small>إنت في</small><b>الشغل</b></div></div>
   <div class="slide"><div class="word"><small>إنت على</small><b>القهوة</b></div></div>
  </div>
- <div class="bikebox"><div class="bike" id="bike"><svg viewBox="60 130 1000 670" role="img" aria-label="موتسيكل واشو بصندوق ليموني عليه اللوجو">
+ <div class="bikebox"><div class="bike" id="bike"><svg viewBox="60 130 1000 670" role="img" aria-label="موتسيكل واشو وراه صندوق عليه اللوجو">
   <g id="halo"></g>
   <g id="real"><path d="M335 650L560 640" stroke="#8B8E83" stroke-width="26" stroke-linecap="round"/>
   <g transform="translate(335 650)"><g class="wheel"><use href="#whl"/></g></g><g transform="translate(895 650)"><g class="wheel"><use href="#whl"/></g></g>
@@ -195,8 +196,8 @@ footer .row svg{width:110px;height:auto}
  <h2 class="rise">جرّب، امسحها بإيدك.</h2>
  <p class="lead">اسحب العجلة على العربية. في الحقيقة إحنا اللي بنمسح.</p>
  <div class="car" id="car">
-  <svg viewBox="30 60 1020 394" aria-hidden="true"><ellipse cx="541" cy="424" rx="480" ry="10" fill="#B7D41F"/><use href="#carshape" fill="#fff"/><g clip-path="url(#cc)"><path d="M40 300H1040V380H40Z" fill="#DFE1D6"/><path d="M120 250Q520 210 960 250" stroke="#DFE1D6" stroke-width="6" fill="none"/></g><path d="M308 212Q368 142 456 138H528V212ZM552 138H636Q706 140 768 212H552Z" fill="#111"/><path d="M540 214V340M600 248H640" stroke="#8B8E83" stroke-width="6" stroke-linecap="round"/><path d="M936 250H988Q1002 266 1004 286H952Q936 280 936 250Z" fill="#DFFF3D" stroke="#111" stroke-width="6"/><path d="M76 268H112V296H71Z" fill="#111"/><path d="M350 176L392 132M372 184L424 130M640 184L690 134" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/><use href="#tyres"/><path d="M150 150Q160 180 190 190Q160 200 150 230Q140 200 110 190Q140 180 150 150ZM900 112Q908 136 932 144Q908 152 900 176Q892 152 868 144Q892 136 900 112Z" fill="#111"/></svg>
-  <svg class="dirty" viewBox="30 60 1020 394" aria-hidden="true"><rect x="30" y="60" width="1020" height="394" fill="#DFFF3D"/><ellipse cx="541" cy="424" rx="480" ry="10" fill="#B7D41F"/><use href="#carshape" fill="#C9BFA6"/><path d="M308 212Q368 142 456 138H528V212ZM552 138H636Q706 140 768 212H552Z" fill="#111"/><path d="M540 214V340M600 248H640" stroke="#8B8E83" stroke-width="6" stroke-linecap="round"/><path d="M936 250H988Q1002 266 1004 286H952Q936 280 936 250Z" fill="#DFFF3D" stroke="#111" stroke-width="6"/><path d="M76 268H112V296H71Z" fill="#111"/><g clip-path="url(#cc)"><path d="M300 90H820V214H300Z" fill="#A3967A" opacity=".55"/><path d="M40 304C110 280 150 316 210 296S330 272 400 300S540 318 610 290S740 278 800 304S930 326 1040 306V390H40Z" fill="#8A7856"/><g fill="#8A7856"><circle cx="420" cy="256" r="12"/><circle cx="452" cy="240" r="6"/><circle cx="604" cy="250" r="15"/><circle cx="650" cy="236" r="7"/><circle cx="740" cy="256" r="10"/><circle cx="880" cy="246" r="9"/><circle cx="190" cy="256" r="11"/><circle cx="520" cy="172" r="8"/><circle cx="700" cy="164" r="11"/><circle cx="600" cy="128" r="6"/></g></g><use href="#tyres"/></svg>
+  <svg viewBox="30 60 1020 394" aria-hidden="true"><ellipse style="fill:color-mix(in srgb,var(--lime) 82%,#000)" cx="541" cy="424" rx="480" ry="10"/><use href="#carshape" fill="#fff"/><g clip-path="url(#cc)"><path style="fill:var(--stone)" d="M40 300H1040V380H40Z"/><path style="stroke:var(--stone)" d="M120 250Q520 210 960 250" stroke-width="6" fill="none"/></g><path style="fill:var(--ink)" d="M308 212Q368 142 456 138H528V212ZM552 138H636Q706 140 768 212H552Z"/><path d="M540 214V340M600 248H640" stroke="#8B8E83" stroke-width="6" stroke-linecap="round"/><path style="fill:var(--lime);stroke:var(--ink)" d="M936 250H988Q1002 266 1004 286H952Q936 280 936 250Z" stroke-width="6"/><path style="fill:var(--ink)" d="M76 268H112V296H71Z"/><path d="M350 176L392 132M372 184L424 130M640 184L690 134" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/><use href="#tyres"/><path style="fill:var(--ink)" d="M150 150Q160 180 190 190Q160 200 150 230Q140 200 110 190Q140 180 150 150ZM900 112Q908 136 932 144Q908 152 900 176Q892 152 868 144Q892 136 900 112Z"/></svg>
+  <svg class="dirty" viewBox="30 60 1020 394" aria-hidden="true"><rect style="fill:var(--lime)" x="30" y="60" width="1020" height="394"/><ellipse style="fill:color-mix(in srgb,var(--lime) 82%,#000)" cx="541" cy="424" rx="480" ry="10"/><use href="#carshape" fill="#C9BFA6"/><path style="fill:var(--ink)" d="M308 212Q368 142 456 138H528V212ZM552 138H636Q706 140 768 212H552Z"/><path d="M540 214V340M600 248H640" stroke="#8B8E83" stroke-width="6" stroke-linecap="round"/><path style="fill:var(--lime);stroke:var(--ink)" d="M936 250H988Q1002 266 1004 286H952Q936 280 936 250Z" stroke-width="6"/><path style="fill:var(--ink)" d="M76 268H112V296H71Z"/><g clip-path="url(#cc)"><path d="M300 90H820V214H300Z" fill="#A3967A" opacity=".55"/><path d="M40 304C110 280 150 316 210 296S330 272 400 300S540 318 610 290S740 278 800 304S930 326 1040 306V390H40Z" fill="#8A7856"/><g fill="#8A7856"><circle cx="420" cy="256" r="12"/><circle cx="452" cy="240" r="6"/><circle cx="604" cy="250" r="15"/><circle cx="650" cy="236" r="7"/><circle cx="740" cy="256" r="10"/><circle cx="880" cy="246" r="9"/><circle cx="190" cy="256" r="11"/><circle cx="520" cy="172" r="8"/><circle cx="700" cy="164" r="11"/><circle cx="600" cy="128" r="6"/></g></g><use href="#tyres"/></svg>
   <div class="bar"></div>
   <input id="wipe" type="range" min="4" max="96" value="46" aria-label="امسح العربية">
  </div>
@@ -205,17 +206,17 @@ footer .row svg{width:110px;height:auto}
 <section class="band steps" id="how"><div class="in">
  <h2 class="rise">تطلب، نوصل، تلمع.</h2>
  <ol>
-  <li class="rise"><div class="pic p1"><svg viewBox="0 0 200 240" aria-hidden="true"><path d="M100 232Q20 140 20 92A80 80 0 0 1 180 92Q180 140 100 232Z" fill="#DFFF3D"/><svg x="48" y="48" width="104" height="85" viewBox="8 29.9 240 196.1" color="#111"><use href="#icon"/></svg></svg></div><div><h3>قول لنا إنت فين</h3><p>تحت البيت، قدام الشغل، أو جنب القهوة.</p></div></li>
+  <li class="rise"><div class="pic p1"><svg viewBox="0 0 200 240" aria-hidden="true"><path style="fill:var(--lime)" d="M100 232Q20 140 20 92A80 80 0 0 1 180 92Q180 140 100 232Z"/><svg style="color:var(--ink)" x="48" y="48" width="104" height="85" viewBox="8 29.9 240 196.1"><use href="#icon"/></svg></svg></div><div><h3>قول لنا إنت فين</h3><p>تحت البيت، قدام الشغل، أو جنب القهوة.</p></div></li>
   <li class="rise"><div class="pic p2"><svg viewBox="60 130 1000 670" aria-hidden="true"><use href="#bikefull" x="60" y="130" width="1000" height="670"/></svg></div><div><h3>الموتسيكل يوصلك</h3><p>بمعداته في الصندوق اللي ورا، لحد عربيتك.</p></div></li>
   <li class="rise"><div class="pic p3"><div>اتغسلت هنا،<br>مكانها.</div></div><div><h3>ترجع تلاقيها بتلمع</h3><p>من غير طابور ولا انتظار، والعربية ما اتحركتش.</p></div></li>
  </ol>
 </div></section>
 
 <section class="band crew"><div class="in">
- <div class="rise"><h2>هتعرفنا من آخر الشارع.</h2><p class="lead">موتسيكل بصندوق ليموني، وتيشيرت عليه العجلتين. لما تشوفهم، يبقى واشو وصل.</p></div>
+ <div class="rise"><h2>هتعرفنا من آخر الشارع.</h2><p class="lead">موتسيكل وراه صندوق كبير عليه الاسم، وتيشيرت عليه العجلتين. لما تشوفهم، يبقى واشو وصل.</p></div>
  <div class="shirts rise">
-  <svg viewBox="-14 8 528 536" role="img" aria-label="ضهر تيشيرت واشو الأسود"><path d="M150 20L40 70Q20 80 14 102L-10 210L74 234L92 170V520Q92 540 112 540H388Q408 540 408 520V170L426 234L510 210L486 102Q480 80 460 70L350 20Q300 60 250 60Q200 60 150 20Z" fill="#111"/><path d="M150 20Q200 60 250 60Q300 60 350 20M-6 190L79 214M506 190L421 214" fill="none" stroke="#DFFF3D" stroke-width="14"/><svg x="116" y="160" width="268" height="68" viewBox="0 4.2 783.4 199" color="#DFFF3D"><use href="#logo"/></svg><text x="250" y="290" text-anchor="middle" fill="#fff" font-size="30" font-weight="600" font-family="Readex Pro,Tahoma" direction="rtl">المغسلة جاية لك</text></svg>
-  <svg viewBox="-14 8 528 536" role="img" aria-label="صدر تيشيرت واشو الليموني"><path d="M150 20L40 70Q20 80 14 102L-10 210L74 234L92 170V520Q92 540 112 540H388Q408 540 408 520V170L426 234L510 210L486 102Q480 80 460 70L350 20Q300 60 250 60Q200 60 150 20Z" fill="#DFFF3D"/><path d="M150 20Q200 60 250 60Q300 60 350 20M-6 190L79 214M506 190L421 214" fill="none" stroke="#111" stroke-width="14"/><svg x="276" y="140" width="92" height="75" viewBox="8 29.9 240 196.1" color="#111"><use href="#icon"/></svg></svg>
+  <svg viewBox="-14 8 528 536" role="img" aria-label="ضهر تيشيرت واشو"><path style="fill:var(--ink)" d="M150 20L40 70Q20 80 14 102L-10 210L74 234L92 170V520Q92 540 112 540H388Q408 540 408 520V170L426 234L510 210L486 102Q480 80 460 70L350 20Q300 60 250 60Q200 60 150 20Z"/><path style="stroke:var(--lime)" d="M150 20Q200 60 250 60Q300 60 350 20M-6 190L79 214M506 190L421 214" fill="none" stroke-width="14"/><svg style="color:var(--lime)" x="116" y="160" width="268" height="68" viewBox="0 4.2 783.4 199"><use href="#logo"/></svg><text x="250" y="290" text-anchor="middle" fill="#fff" font-size="30" font-weight="600" font-family="Readex Pro,Tahoma" direction="rtl">المغسلة جاية لك</text></svg>
+  <svg viewBox="-14 8 528 536" role="img" aria-label="صدر تيشيرت واشو"><path style="fill:var(--lime)" d="M150 20L40 70Q20 80 14 102L-10 210L74 234L92 170V520Q92 540 112 540H388Q408 540 408 520V170L426 234L510 210L486 102Q480 80 460 70L350 20Q300 60 250 60Q200 60 150 20Z"/><path style="stroke:var(--ink)" d="M150 20Q200 60 250 60Q300 60 350 20M-6 190L79 214M506 190L421 214" fill="none" stroke-width="14"/><svg style="color:var(--ink)" x="276" y="140" width="92" height="75" viewBox="8 29.9 240 196.1"><use href="#icon"/></svg></svg>
  </div>
 </div></section>
 
