@@ -16,7 +16,7 @@ setPal(location.hash.slice(1));
 addEventListener('message', e => { if (e.source === parent && e.data && e.data.pal) setPal(String(e.data.pal)); });
 
 // الشريط اللي فوق يختفي لما الحجز يظهر
-if (document.querySelector('.book')) new IntersectionObserver(e => document.body.classList.toggle('past', e[0].isIntersecting), { rootMargin: '0px 0px -75% 0px' }).observe(document.querySelector('.book'));
+if (document.querySelector('.shots')) new IntersectionObserver(e => document.body.classList.toggle('past', e[0].isIntersecting || e[0].boundingClientRect.top < 0), { rootMargin: '0px 0px -75% 0px' }).observe(document.querySelector('.shots'));
 
 // رقم واتساب واشو: بصيغة دولية من غير أصفار أو علامة +. فاضي لحد ما الرقم يتأكد
 const WHATSAPP = '';
