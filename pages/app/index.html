@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>واشو، المغسلة جاية لك</title>
+<meta name="claude:search" content="Website and app prototype for Washoo (واشو), a car wash that comes to your home on a motorcycle in New Damietta. Slide the motorcycle to clean a dusty car, see the opening offer, and book in three short steps that open a ready WhatsApp message. Lime and black, app style tabs.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#DFFF3D"><style>
+@font-face{font-family:Readex;src:url(readex.woff2);font-weight:160 700}
+:root{--l:#DFFF3D;--k:#111;--g:#F3F4EC;color-scheme:light}*{box-sizing:border-box;min-width:0;margin:0}
+body{font:500 17px/1.65 Readex,Tahoma,sans-serif;color:var(--k);background:var(--g);overflow-x:clip}a{color:inherit}button,input{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:4px solid #111;outline-offset:3px}h1,h2{font-weight:700;line-height:1.25}svg{display:block;width:100%}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+.top{background:var(--l)}.top .w{display:flex;align-items:center;justify-content:space-between;height:76px}.top .lg{width:138px}nav{display:flex;gap:6px}nav a{padding:10px 18px;text-decoration:none;font-weight:600}nav a[aria-current]{background:#111;color:var(--l)}
+.btn{display:block;text-align:center;background:#111;color:var(--l);border:0;padding:16px 34px;font-weight:700;font-size:19px;text-decoration:none;cursor:pointer;min-height:58px}
+#home .hero{height:calc(100svh - 76px);min-height:560px;max-height:900px;display:flex;flex-direction:column}
+.say{background:var(--l)}.say .w{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 40px;padding:10px 0 32px}.say h1{font-size:clamp(44px,7.4vw,104px);line-height:1.15;grid-column:1/-1}.say p{font-size:clamp(17px,1.9vw,23px)}
+.sc{position:relative;flex:1;background:#fff;overflow:hidden}.sc svg{position:absolute;inset:0;height:100%}.sc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;direction:ltr;margin:0}.sc:focus-within{outline:4px solid #111;outline-offset:-4px}
+.sc b{position:absolute;bottom:14px;inset-inline:0;text-align:center;color:#fff;font-size:15px;font-weight:600;pointer-events:none}
+.of{background:#111;color:#fff;padding:clamp(56px,8vw,104px) 0}.of .w{display:grid;grid-template-columns:1.1fr 1fr;gap:30px 70px;align-items:center}.pr{font-weight:700;color:var(--l);font-size:clamp(110px,19vw,250px);line-height:1}.pr small{font-size:.2em}.of ul{padding:0;margin:20px 0 30px}.of li{list-style:none;font-size:21px;font-weight:600;padding:14px 0;border-bottom:2px solid #444}
+.hw{padding:clamp(56px,8vw,104px) 0}.hw h2{font-size:clamp(34px,5vw,62px);margin-bottom:34px}.hw ol{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:0}.hw li{list-style:none;border-top:10px solid #111;padding-top:18px}.hw li b{display:block;font-size:25px}
+.ft{background:var(--l);padding:50px 0}.ft .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}.ft .lg{width:min(320px,70vw)}.ft a{font-weight:700;font-size:24px}
+.pg{max-width:620px;margin:auto;padding:clamp(28px,5vw,56px) 20px 70px;min-height:calc(100svh - 76px)}.pg h1{font-size:clamp(34px,6vw,50px);margin:22px 0 24px}
+.bar{height:12px;background:#dcdfd0}.bar i{display:block;height:100%;background:#111;transition:width .3s}label{display:block;font-weight:700;margin:20px 0 8px}
+.pg input[type=text]{width:100%;height:60px;border:3px solid #111;background:#fff;padding:0 16px;font-size:18px;border-radius:0}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ch button{min-height:66px;border:3px solid #111;background:#fff;font-weight:600;cursor:pointer;line-height:1.35;padding:6px}.ch button[aria-pressed=true]{background:#111;color:var(--l)}
+.er{color:#B3160B;font-weight:700;min-height:30px;margin-top:10px}.go{display:flex;gap:12px;margin-top:16px}.go .btn{flex:1}.go .bk{flex:0 0 auto;background:none;color:#111;box-shadow:inset 0 0 0 3px #111}
+dl{background:#fff;border:3px solid #111}dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 18px;border-bottom:2px solid #dcdfd0}dl div:last-child{border:0;background:var(--l);font-size:21px}dt{white-space:nowrap}dd{font-weight:700;text-align:left}.nt{margin-top:16px}.it{margin-bottom:22px}.em{border:3px solid #111;background:#fff;padding:34px 24px}.em p{margin-bottom:20px;font-size:20px}
+@media(max-width:760px){.top .w{height:64px;justify-content:center}nav{position:fixed;z-index:9;bottom:0;inset-inline:0;background:#111;color:#fff;gap:0;padding-bottom:env(safe-area-inset-bottom)}nav a{flex:1;text-align:center;padding:17px 4px}nav a[aria-current]{background:var(--l);color:#111}body{padding-bottom:64px}#home .hero{height:calc(100svh - 128px);min-height:520px}.say .w{grid-template-columns:1fr;gap:12px;padding:4px 0 22px}.of .w,.hw ol{grid-template-columns:1fr}.hw ol{gap:28px}.pg{min-height:calc(100svh - 128px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="w"><a class="lg" href="#home" aria-label="واشو"></a><nav><a href="#home">الرئيسية</a><a href="#book">احجز</a><a href="#mine">حجوزاتي</a></nav></div></header>
+<main id="home"><section class="hero"><div class="say"><div class="w"><h1>ليك عندنا ساعتين.</h1><p>المغسلة جاية لك على موتسيكل، لحد بيتك في دمياط الجديدة.</p><a class="btn" href="#book">احجز غسلة</a></div></div><div class="sc"><svg id="sv" aria-hidden="true"></svg><input id="sl" type="range" min="0" max="1000" value="120" aria-label="حرّك الموتسيكل عشان تنضف العربية"><b>حرّك الموتسيكل</b></div></section>
+<section class="of"><div class="w"><div><h2>عرض الافتتاح</h2><p class="pr">١٥٠ <small>جنيه</small></p></div><div><ul><li>غسيل داخلي وخارجي بالمية</li><li>أكياس دواسات</li><li>فوّاحة</li></ul><a class="btn" style="background:var(--l);color:#111" href="#book">احجز بالعرض</a></div></div></section>
+<section class="hw"><div class="w"><h2>إنت مكانك، والشغل علينا</h2><ol><li><b>قول لنا فين</b>العنوان والميعاد اللي يريّحك.</li><li><b>بنجيلك</b>الموتسيكل عليه كل اللي الغسلة محتاجاه.</li><li><b>استلمها بتلمع</b>من جوه ومن بره، وإنت ماتحرّكتش.</li></ol></div></section>
+<footer class="ft"><div class="w"><div class="lg"></div><a href="https://wa.me/201033236699" dir="ltr">01033236699</a></div></footer></main>
+<main id="book" class="pg" hidden></main><main id="mine" class="pg" hidden></main>
+<script src="logo.js"></script><script src="scene.js"></script><script>{
+const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),WA='201033236699';
+document.querySelectorAll('.lg').forEach(e=>e.innerHTML=logo('#111111'));
+/* المشهد */
+const sv=$('#sv'),sl=$('#sl');sv.innerHTML=scene();let vw=1000;
+const draw=()=>{const x=-vw/2+sl.value/1000*vw;$('#clr').setAttribute('width',3000+x);$('#mv').setAttribute('transform',`translate(${x} 128)`)};
+const fit=()=>{const r=sv.getBoundingClientRect();if(!r.height)return;const h=Math.max(540,840/(r.width/r.height));vw=h*r.width/r.height;sv.setAttribute('viewBox',`${-vw/2} ${190-h} ${vw} ${h}`);draw()};
+const ro=new ResizeObserver(fit);ro.observe(sv);let run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stop=()=>run=false;sl.addEventListener('pointerdown',stop);sl.addEventListener('keydown',stop);sl.addEventListener('input',draw);if(!run)sl.value=560;
+let t0;const tick=t=>{if(!run)return;t0??=t;const k=Math.min(1,Math.max(0,t-t0-500)/3000);sl.value=120+460*(1-(1-k)**3);draw();if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+/* الحجز */
+const days=[0,1,2].map(i=>{const d=new Date();d.setDate(d.getDate()+i);return [['النهارده','بكرة','بعد بكرة'][i],d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})]});
+let S={n:0,where:'',day:0,time:'أي وقت',car:'',err:''};
+const chips=(k,a)=>`<div class="ch">${a.map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${S[k]==v}">${l}</button>`).join('')}</div>`;
+const rows=o=>`<dl>${[['المكان',o.where],['اليوم',o.day],['الوقت',o.time],['العربية',o.car],['السعر','١٥٠ جنيه']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+const sum=()=>({where:S.where,day:days[S.day][1],time:S.time,car:S.car});
+const msg=o=>`https://wa.me/${WA}?text=${encodeURIComponent(`عايز أحجز غسلة بعرض الافتتاح (١٥٠ جنيه).\nالمكان: ${o.where}\nاليوم: ${o.day}\nالوقت: ${o.time}\nالعربية: ${o.car}`)}`;
+const load=()=>{try{return JSON.parse(localStorage.washoo||'[]')}catch{return[]}};
+const book=f=>{const b=[
+()=>`<h1>نجيلك فين؟</h1><label for="where">العنوان في دمياط الجديدة</label><input type="text" id="where" value="${esc(S.where)}" placeholder="الحي، المجاورة، رقم العمارة" autocomplete="street-address">`,
+()=>`<h1>إمتى يناسبك؟</h1><label>اليوم</label>${chips('day',days.map((d,i)=>[i,d[0]]))}<label>الوقت</label>${chips('time',['الصبح','بعد الضهر','أي وقت'].map(x=>[x,x]))}<p class="nt">هنأكد لك الساعة على واتساب.</p>`,
+()=>`<h1>عربيتك إيه؟</h1><label for="car">النوع واللون</label><input type="text" id="car" value="${esc(S.car)}" placeholder="مثلًا: لانسر فضي">`,
+()=>`<h1>كده تمام؟</h1>${rows(sum())}<p class="nt">الزرار بيفتح واتساب والرسالة جاهزة. ابعتها، والحجز يتأكد لما نرد عليك.</p>`][S.n]();
+$('#book').innerHTML=`<div class="bar"><i style="width:${(S.n+1)*25}%"></i></div>${b}<p class="er" role="alert">${S.err}</p><div class="go">${S.n?'<button class="btn bk" data-a="back">رجوع</button>':''}${S.n<3?'<button class="btn" data-a="next">كمّل</button>':`<a class="btn" data-a="send" target="_blank" rel="noopener" href="${msg(sum())}">افتح واتساب</a>`}</div>`;if(f)$('#book input')?.focus()};
+const next=()=>{S.err=S.n==0&&!S.where.trim()?'اكتب العنوان عشان نعرف نوصلك.':S.n==2&&!S.car.trim()?'اكتب نوع العربية.':'';if(!S.err)S.n++;book(1)};
+$('#book').addEventListener('input',e=>{S[e.target.id]=e.target.value;S.err='';$('.er').textContent=''});$('#book').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input')){e.preventDefault();next()}});
+$('#book').addEventListener('click',e=>{const c=e.target.closest('[data-k],[data-a]');if(!c)return;if(c.dataset.k){S[c.dataset.k]=c.dataset.k=='day'?+c.dataset.v:c.dataset.v;book()}else if(c.dataset.a=='next')next();else if(c.dataset.a=='back'){S.n--;S.err='';book()}else{try{localStorage.washoo=JSON.stringify([sum(),...load()].slice(0,10))}catch{}setTimeout(()=>{S.n=0;location.hash='mine'},400)}});
+const mine=()=>{const a=load();$('#mine').innerHTML=`<h1>حجوزاتي</h1>${a.length?a.map(o=>`<div class="it">${rows(o)}<p class="nt"><a target="_blank" rel="noopener" href="${msg(o)}">افتح الرسالة على واتساب تاني</a></p></div>`).join('')+'<p>الحجز بيتأكد من رد واتساب، مش من هنا.</p>':'<div class="em"><p>لسه ماحجزتش أي غسلة.</p><a class="btn" href="#book">احجز أول غسلة</a></div>'}`};
+const go=()=>{const p=['book','mine'].includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const i of['home','book','mine'])$('#'+i).hidden=i!=p;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(p=='book')book();if(p=='mine')mine();scrollTo(0,0);fit()};
+addEventListener('hashchange',go);const h=window.claude?.hot;h?.snapshot?.(()=>S);const st=d=>{if(d&&'where'in d)S={...S,...d};go()};h?.ready?h.ready(st):st(h?.data);
+}</script></body></html>
