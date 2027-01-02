@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نظام واشو</title><meta name="claude:search" content="Interactive Arabic prototype of a mobile car wash service with three screens: customer, courier and control room. People book a wash on a trial map, try payment methods, follow the courier, open support tickets and trigger failure tests. Lime and black design; a dispatch and booking simulator.">
+<style>
+@font-face{font-family:"Readex Pro";src:url(data:font/woff2;base64,@FONT@) format("woff2");font-weight:160 700}
+:root{--l:#DFFF3D;--k:#111;--w:#fff;--g:#F3F4EC;--m:#5b5d52}
+*{box-sizing:border-box}html{background:var(--k);-webkit-text-size-adjust:100%}body{margin:0;font:400 16px/1.55 "Readex Pro",system-ui,sans-serif;color:var(--k)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}button,input,textarea,select{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.top{display:flex;align-items:center;gap:20px;min-height:64px;padding:8px 20px;background:var(--k);color:var(--l);flex-wrap:wrap}
+.top svg{height:28px;display:block}.top .sp{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.seg{display:flex;border:2px solid var(--l)}.seg button{min-height:44px;min-width:52px;padding:0 12px;border:0;background:none;color:var(--l)}.seg button[aria-pressed=true]{background:var(--l);color:var(--k);font-weight:700}
+.tabs{display:none}
+.cols{display:grid;grid-template-columns:minmax(330px,390px) minmax(0,1fr) minmax(300px,350px);height:calc(100vh - 64px);min-height:640px}
+.pane{overflow:auto;min-width:0;position:relative}
+.cu{background:var(--w)}.co{background:var(--k);color:var(--w)}.ct{background:var(--g)}
+.who{padding:12px 20px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+canvas{display:block;width:100%;touch-action:manipulation}
+.cu canvas{height:300px;cursor:crosshair}.ct canvas{height:min(46vh,460px)}
+.in{padding:20px}.in>*+*{margin-top:16px}
+h2{font-size:26px;line-height:1.35;font-weight:700}h3{font-size:18px;font-weight:700}
+.big{display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;border:0;background:var(--k);color:var(--l);font-weight:700;font-size:20px;padding:8px 16px;text-align:center}
+.co .big{background:var(--l);color:var(--k)}.big[disabled]{opacity:.45;cursor:default}
+.alt{min-height:48px;padding:6px 16px;border:2px solid currentColor;background:none;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.pay label{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:2px solid var(--k);padding:6px 4px;cursor:pointer;font-weight:600}.pay label small{display:block;font-weight:400;color:var(--m);font-size:14px}.pay input{width:22px;height:22px;accent-color:#111;flex:none}.pay label:has(:checked){background:var(--l)}
+.field{width:100%;min-height:52px;border:0;border-bottom:3px solid currentColor;background:none;padding:6px 2px;font-size:18px}textarea.field{min-height:92px;resize:vertical}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-block:2px solid var(--k);padding:10px 0;font-weight:700}.price b{font-size:30px;line-height:1.3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.steps li{border-top:8px solid #d5d6ce;padding-top:6px;font-size:14px;color:var(--m)}.steps li.on{border-color:var(--k);color:var(--k);font-weight:700}
+.card{border:2px solid var(--k);padding:14px}.card .row{margin-top:12px}.co .card{border-color:var(--l)}
+.err{font-weight:700;background:var(--k);color:var(--l);padding:10px 14px}
+.muted{color:var(--m)}.co .muted{color:#b9bbae}
+.num{font-size:64px;line-height:1.15;font-weight:700;color:var(--l);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:var(--k);border-top:2px solid var(--k)}.grid section{background:var(--g);padding:18px 20px}.grid section>*+*{margin-top:10px}.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:7px 6px;border-bottom:1px solid #c9cabf;font-size:15px}th{font-weight:600;color:var(--m);font-size:14px}tr.win td{background:var(--l);font-weight:700}
+.scroll{overflow-x:auto}
+.bar{height:16px;background:var(--k);min-width:2px}
+.log{max-height:280px;overflow:auto;font-size:15px}.log li{display:flex;gap:12px;padding:5px 0;border-bottom:1px solid #d5d6ce}.log time{color:var(--m);font-variant-numeric:tabular-nums;flex:none}
+.lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.lab button{min-height:52px;padding:8px 12px;border:2px solid var(--k);background:var(--w);font-weight:600;text-align:start}
+.say{background:var(--l);padding:12px 14px;font-weight:600;min-height:50px}
+.msg{padding:10px 12px;max-width:88%;background:var(--g)}.msg.me{background:var(--l);margin-inline-start:auto}.msgs>*+*{margin-top:8px}
+.co select{width:100%;min-height:48px;background:var(--k);color:var(--w);border:2px solid var(--l);padding:0 10px;font-size:17px}
+.sheet{position:sticky;bottom:0;background:var(--w);border-top:3px solid var(--k);padding:16px 20px}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}.ck input{width:24px;height:24px;accent-color:#DFFF3D;flex:none}
+@media(max-width:1099px){.tabs{display:flex;flex:1 1 100%;order:3}.tabs button{flex:1}.cols{display:block;height:auto;min-height:calc(100vh - 128px)}.pane{display:none;min-height:calc(100vh - 128px);overflow:visible}.pane.on{display:block}.ct canvas{height:330px}}
+@media(max-width:480px){.top{gap:12px;padding:8px 14px}.top svg{height:22px}.seg button{min-width:46px;padding:0 6px}.top .clock{font-size:14px}}
+</style></head><body>
+<header class="top"><h1 style="font-size:0"><svg viewBox="0 4.2 783.4 199" role="img" aria-label="washoo"><path fill="currentColor" d="@LOGO@"/></svg></h1>
+<div class="sp"><span class="clock" id="clock"></span><div class="seg" id="speed" role="group" aria-label="سرعة الوقت"><button data-v="0">وقّف</button><button data-v="1">×١</button><button data-v="20" aria-pressed="true">×٢٠</button></div></div>
+<div class="seg tabs" id="tabs"><button data-t="cu" aria-pressed="true">العميل</button><button data-t="co">المندوب</button><button data-t="ct">التحكم</button></div></header>
+<main class="cols">
+<section class="pane cu on" id="cu" aria-label="العميل"><div class="who"><span>العميل</span><button class="alt" data-a="support">الدعم</button></div><canvas id="m1" aria-label="خريطة العميل"></canvas><div class="in" id="v1" aria-live="polite"></div></section>
+<section class="pane ct" id="ct" aria-label="غرفة التحكم"><canvas id="m2" aria-label="خريطة كل المناديب"></canvas><div class="grid">
+<section class="wide"><h3>مين خد آخر أوردر وليه</h3><div id="why"></div></section>
+<section><h3>نصيب كل مندوب</h3><div id="team" class="scroll"></div></section>
+<section><h3>محتاج قرار منك</h3><div id="todo"></div></section>
+<section class="wide"><h3>جرّب الأعطال</h3><div class="lab" id="lab"><button data-f="tap">العميل داس «ادفع» ١٠ مرات</button><button data-f="bank">البنك رد مرتين على نفس الدفعة</button><button data-f="amount">البنك رجّع مبلغ غلط</button><button data-f="late">دفعة قديمة وصلت بعد ما دفع بطريقة تانية</button><button data-f="ten">١٠ أوردرات في نفس اللحظة</button><button data-f="net">النت قطع عند مندوب في الطريق</button><button data-f="mute">مندوب ما ردش على الأوردر</button><button data-f="refund">عميل دفع وبعدين لغى</button></div><p class="say" id="labout" aria-live="polite">اختار عطل، والنتيجة هتظهر هنا.</p></section>
+<section class="wide"><h3>الأقرب بس، ولا العادل؟</h3><p>نفس ٢٠ يوم شغل تجريبي بالطريقتين: ٨ مناديب و٤٠ أوردر في اليوم.</p><button class="alt" id="cmp">شغّل المقارنة</button><div id="cmpout" class="scroll"></div></section>
+<section class="wide"><h3>سجل كل حاجة حصلت</h3><ol class="log" id="log"></ol></section></div></section>
+<section class="pane co" id="co" aria-label="المندوب"><div class="who"><span>المندوب</span></div><div class="in" id="v2"></div></section>
+</main>
+<script>@CORE@</script><script>@MAP@</script><script>@SIM@</script><script>@APP@</script></body></html>
