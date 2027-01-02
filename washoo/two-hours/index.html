@@ -90,6 +90,13 @@ h2{font-weight:700;font-size:clamp(30px,5vw,72px);line-height:1.3}
 h3{font-weight:700;font-size:clamp(24px,2.6vw,38px);line-height:1.4;margin-top:40px}
 .stops p{font-size:clamp(18px,1.5vw,22px);margin-top:6px}
 
+.ask #c{width:7.2em}.extra{display:block;margin-top:28px;font-weight:600;font-size:20px}.extra input{display:block;width:100%;max-width:620px;font:400 20px/1.3 "Readex Pro",system-ui,sans-serif;color:inherit;background:none;border:0;border-bottom:3px solid var(--ink);border-radius:0;min-height:52px;padding:0 2px}.extra input::placeholder{color:inherit;opacity:.75}
+.sum{max-width:620px;margin:32px 0 0;font-size:20px;border-top:2px solid var(--ink)}.sum div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:2px solid var(--ink)}.sum dd{margin:0;font-weight:700;text-align:left}
+#wipe{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.detail,.faq{padding-block:clamp(56px,8vw,112px)}.detail:not(.night){--ground:var(--white)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(24px,5vw,80px)}.two ul{list-style:none;margin:16px 0 0;padding:0;font-size:clamp(19px,1.8vw,26px);border-top:2px solid var(--ink)}.two li{padding:12px 0;border-bottom:2px solid var(--ink)}.not{margin-top:28px;max-width:44em}
+.faq details{border-bottom:2px solid var(--ink);max-width:900px}.faq h2{margin-bottom:24px}.faq summary{cursor:pointer;font-weight:600;font-size:clamp(20px,2vw,28px);padding:16px 0;min-height:56px}.faq details p{padding:0 0 20px;max-width:40em}.faq a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+
 /* Footer */
 footer{background:var(--black);color:var(--lime);--ink:var(--lime);border-top:2px solid var(--lime);padding-block:clamp(56px,8vw,112px) calc(40px + env(safe-area-inset-bottom))}
 footer .logo{width:100%;height:auto}
@@ -146,10 +153,12 @@ footer .last p:first-child{flex:1 1 auto;font-weight:700;font-size:clamp(28px,4v
 <main>
 <section class="book" id="book" data-band>
   <form class="wrap" id="form" autocomplete="off" novalidate>
-    <p class="ask">عايز واشو يوم <span class="nb"><select id="d" aria-label="اليوم" autocomplete="off"><option>السبت</option><option>الأحد</option><option>الاتنين</option><option>التلات</option><option>الأربع</option><option>الخميس</option><option>الجمعة</option></select></span> الساعة <span class="nb"><select id="t" aria-label="الوقت" autocomplete="off"><option value="600">١٠:٠٠ ص</option><option value="630">١٠:٣٠ ص</option><option value="660">١١:٠٠ ص</option><option value="690">١١:٣٠ ص</option><option value="720">١٢:٠٠ م</option><option value="750">١٢:٣٠ م</option><option value="780">١:٠٠ م</option><option value="810">١:٣٠ م</option><option value="840">٢:٠٠ م</option><option value="870">٢:٣٠ م</option><option value="900">٣:٠٠ م</option><option value="930">٣:٣٠ م</option><option value="960" selected>٤:٠٠ م</option><option value="990">٤:٣٠ م</option><option value="1020">٥:٠٠ م</option><option value="1050">٥:٣٠ م</option><option value="1080">٦:٠٠ م</option><option value="1110">٦:٣٠ م</option><option value="1140">٧:٠٠ م</option><option value="1170">٧:٣٠ م</option><option value="1200">٨:٠٠ م</option></select>،</span> وعربيتي في <input id="w" type="text" aria-label="المكان" aria-describedby="err" placeholder="اكتب العنوان أو أقرب علامة" autocomplete="off" enterkeyhint="send">.</p>
+    <p class="ask">عايز واشو يوم <span class="nb"><select id="d" aria-label="اليوم" autocomplete="off"><option>السبت</option><option>الأحد</option><option>الاتنين</option><option>التلات</option><option>الأربع</option><option>الخميس</option><option>الجمعة</option></select></span> الساعة <span class="nb"><select id="t" aria-label="الوقت" autocomplete="off"><option value="600">١٠:٠٠ ص</option><option value="630">١٠:٣٠ ص</option><option value="660">١١:٠٠ ص</option><option value="690">١١:٣٠ ص</option><option value="720">١٢:٠٠ م</option><option value="750">١٢:٣٠ م</option><option value="780">١:٠٠ م</option><option value="810">١:٣٠ م</option><option value="840">٢:٠٠ م</option><option value="870">٢:٣٠ م</option><option value="900">٣:٠٠ م</option><option value="930">٣:٣٠ م</option><option value="960" selected>٤:٠٠ م</option><option value="990">٤:٣٠ م</option><option value="1020">٥:٠٠ م</option><option value="1050">٥:٣٠ م</option><option value="1080">٦:٠٠ م</option><option value="1110">٦:٣٠ م</option><option value="1140">٧:٠٠ م</option><option value="1170">٧:٣٠ م</option><option value="1200">٨:٠٠ م</option></select>،</span> وعربيتي <input id="c" type="text" aria-label="نوع العربية ولونها" aria-describedby="err" placeholder="نوعها ولونها" autocomplete="off" enterkeyhint="next"> في <input id="w" type="text" aria-label="المكان" aria-describedby="err" placeholder="اكتب العنوان أو أقرب علامة" autocomplete="off" enterkeyhint="send">.</p>
+    <label class="extra" for="x">حاجة تسهّل الوصول؟ <input id="x" type="text" placeholder="بوابة، جراج، علامة قريبة" autocomplete="off" enterkeyhint="send"></label>
+    <dl class="sum" aria-live="polite"><div><dt>الخدمة</dt><dd>غسيل داخلي وخارجي</dd></div><div><dt>الميعاد</dt><dd id="sumWhen"></dd></div><div><dt>السعر</dt><dd>١٥٠ جنيه</dd></div></dl>
     <p class="err" id="err" role="alert"></p>
     <a class="send" id="send" href="https://wa.me/201033236699" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
-    <p class="note">ده طلب، والميعاد بيتأكد لما نرد عليك على واتساب.</p>
+    <p class="note">ده طلب، والميعاد بيتأكد لما نرد عليك على واتساب.<span id="kept" hidden> كتبنالك بيانات آخر طلب من الموبايل ده. <button type="button" id="wipe">امسحها</button></span></p>
     <a class="tel" href="tel:+201033236699"><bdi dir="ltr">01033236699</bdi></a>
   </form>
 </section>
@@ -160,6 +169,15 @@ footer .last p:first-child{flex:1 1 auto;font-weight:700;font-size:clamp(28px,4v
   <ul><li><div class="wrap">غسيل داخلي وخارجي بالمية</div></li><li><div class="wrap">أكياس دواسات</div></li><li><div class="wrap">فوّاحة</div></li></ul>
 </div></section>
 
+<section class="detail" id="detail" data-band><div class="wrap">
+  <h2>هتاخد إيه بالظبط؟</h2>
+  <div class="two">
+    <div><h3>من بره</h3><ul><li>الجسم كله بالمية</li><li>الإزاز والمرايات</li><li>الجنوط والكاوتش</li></ul></div>
+    <div><h3>من جوه</h3><ul><li>كنس الأرضيات والكراسي</li><li>التابلوه والكونسول والأبواب</li><li>الإزاز من جوه</li></ul></div>
+  </div>
+  <p class="not">مش داخل في السعر: غسيل الموتور، والتلميع، وإزالة البقع القديمة من الفرش.</p>
+</div></section>
+
 <section class="how" data-band><div class="wrap">
   <h2>من الرسالة لحد العربية النضيفة</h2>
   <div class="stops">
@@ -167,6 +185,18 @@ footer .last p:first-child{flex:1 1 auto;font-weight:700;font-size:clamp(28px,4v
     <div class="stop"><div class="art"><svg class="mo" viewBox="14 0 216 170" aria-hidden="true"><circle class="g" cx="48" cy="143" r="33"/><circle class="g" cx="172" cy="143" r="33"/><path class="gs" stroke-width="18" d="M158 92L171 140"/><path class="gs" stroke-width="20" d="M118 138L172 143"/><path class="gs" stroke-width="18" d="M84 92L102 142"/><path class="gs" stroke-width="19" d="M52 139L73 76"/><path class="gs g" stroke-width="12" d="M18 128C24 106 62 102 78 124L72 128C60 113 34 114 25 130z"/><path class="gs g" stroke-width="12" d="M146 122C156 106 190 108 202 128L196 131C186 117 164 116 152 127z"/><path class="gs g" stroke-width="12" d="M88 108H132L136 142H96z"/><path class="gs" stroke-width="21" d="M108 146L196 153"/><path class="gs" stroke-width="18" d="M73 77C80 68 84 66 94 67"/><path class="gs g" stroke-width="12" d="M56 76L72 72L77 88L60 95L54 90z"/><path class="gs g" stroke-width="12" d="M72 82C84 75 108 76 128 84V98L96 112L80 104z"/><path class="gs g" stroke-width="12" d="M124 85C138 83 146 87 156 85L200 86V94L130 101z"/><path class="gs g" stroke-width="12" d="M118 84C126 76 146 80 146 92C146 100 136 104 124 102L112 101L118 126L122 134L98 136L96 130L106 126L96 98C93 88 104 84 118 84z"/><path class="gs g" stroke-width="12" d="M110 40C122 34 136 42 142 56C147 70 149 80 148 92L118 94C118 80 112 70 108 60C104 52 104 44 110 40z"/><path class="gs g" stroke-width="12" d="M112 44C122 40 130 50 126 58L116 76L92 73L88 64L108 63L110 56z"/><path class="gs g" stroke-width="12" d="M88 24C88 8 100 0 113 1C127 2 135 12 134 25C133 35 128 41 118 42H98C92 40 90 36 91 31z"/><g transform="translate(48 143)"><circle class="k" r="27"/><circle class="g" r="19"/><g class="w"><path class="ks" stroke-width="3" d="M0 0L0 -20M0 0L0 20M0 0L17.32 10.0M0 0L-17.32 10.0M0 0L17.32 -10.0M0 0L-17.32 -10.0"/></g><circle class="k" r="6"/><circle class="g" r="2"/></g><g transform="translate(172 143)"><circle class="k" r="27"/><circle class="g" r="19"/><g class="w"><path class="ks" stroke-width="3" d="M0 0L0 -20M0 0L0 20M0 0L17.32 10.0M0 0L-17.32 10.0M0 0L17.32 -10.0M0 0L-17.32 -10.0"/></g><circle class="k" r="6"/><circle class="g" r="2"/></g><path class="ks" stroke-width="6" d="M158 92L171 140"/><path class="ks" stroke-width="8" d="M118 138L172 143"/><path class="ks" stroke-width="6" d="M84 92L102 142"/><path class="ks" stroke-width="7" d="M52 139L73 76"/><path class="k" d="M18 128C24 106 62 102 78 124L72 128C60 113 34 114 25 130z"/><path class="k" d="M146 122C156 106 190 108 202 128L196 131C186 117 164 116 152 127z"/><path class="k" d="M88 108H132L136 142H96z"/><path class="ks" stroke-width="9" d="M108 146L196 153"/><path class="ks" stroke-width="6" d="M73 77C80 68 84 66 94 67"/><path class="k" d="M56 76L72 72L77 88L60 95L54 90z"/><path class="k" d="M72 82C84 75 108 76 128 84V98L96 112L80 104z"/><path class="k" d="M124 85C138 83 146 87 156 85L200 86V94L130 101z"/><path class="gs" stroke-width="2.5" d="M94 114H128M95 121H129M96 128H130M97 135H131"/><path class="gs" stroke-width="3" d="M127 84L129 99"/><path class="gs" stroke-width="2.5" d="M57 92L53 78"/><path class="gs g" stroke-width="12" d="M152 26h74v58h-74z"/><path class="k" d="M150 24h78v62h-78z"/><path fill="#DFFF3D" d="M154 28h70v54h-70z"/><path fill="#111" d="M154 38h70v2.5h-70z"/><g ><svg x="159" y="50" width="60" height="15.24" viewBox="0 4.2 783.4 199"><path fill="#111" d="M35.2 90 51.57 151.11 67.95 90H103.15L119.52 151.11L135.9 90H171.1L141.62 200H97.42L85.55 155.68L73.67 200H29.47L0 90H35.2ZM295.1 90V200H262.1V193.15C253.34 198.45 243.08 201.5 232.1 201.5C200.06 201.5 174.1 175.53 174.1 143.5C174.1 111.47 200.06 85.5 232.1 85.5C243.08 85.5 253.34 88.55 262.1 93.85V90H295.1ZM597.45 201.5C565.42 201.5 539.45 175.53 539.45 143.5C539.45 111.47 565.42 85.5 597.45 85.5C629.48 85.5 655.45 111.47 655.45 143.5C655.45 175.53 629.48 201.5 597.45 201.5ZM725.45 201.5C693.42 201.5 667.45 175.53 667.45 143.5C667.45 111.47 693.42 85.5 725.45 85.5C757.48 85.5 783.45 111.47 783.45 143.5C783.45 175.53 757.48 201.5 725.45 201.5ZM451.45 36.1V92.65C457.92 89.98 465.01 88.5 472.45 88.5C502.82 88.5 527.45 113.12 527.45 143.5V200H493.45V143.5C493.45 131.9 484.05 122.5 472.45 122.5C460.85 122.5 451.45 131.9 451.45 143.5V200H417.45V36.1H451.45ZM336.6 200.45Q326.82 197.75 318.38 193.14Q309.95 188.53 304.1 182.45L325.47 160.63Q330.87 166.26 338.4 169.41Q345.94 172.56 354.49 172.56Q359.43 172.56 362.02 171.21Q364.61 169.86 364.61 167.38Q364.61 163.78 360.9 161.87Q357.18 159.96 351.22 158.5Q345.26 157.03 338.74 154.9Q332.22 152.76 326.14 149.16Q320.07 145.56 316.36 139.04Q312.65 132.52 312.65 122.39Q312.65 111.82 318.38 103.83Q324.12 95.85 334.47 91.24Q344.81 86.63 358.76 86.63Q372.93 86.63 385.75 91.46Q398.58 96.3 406.45 105.97L384.85 127.79Q379.45 121.72 372.93 119.36Q366.41 116.99 361.01 116.99Q355.84 116.99 353.59 118.46Q351.34 119.92 351.34 122.39Q351.34 125.32 355.05 127.12Q358.76 128.92 364.72 130.38Q370.68 131.84 377.09 134.09Q383.5 136.34 389.47 140.28Q395.43 144.21 399.14 150.74Q402.85 157.26 402.85 167.61Q402.85 184.03 390.25 193.59Q377.66 203.15 356.51 203.15Q346.39 203.15 336.6 200.45ZM693.63 28.15H670.94V4.15H712.04L731.24 75.79L708.06 82.01L693.63 28.15ZM648.49 51.9V75.9H561.49V51.9H648.49ZM232.1 119.5C218.84 119.5 208.1 130.25 208.1 143.5C208.1 156.75 218.84 167.5 232.1 167.5C245.35 167.5 256.1 156.75 256.1 143.5C256.1 130.25 245.35 119.5 232.1 119.5ZM597.45 119.5C584.19 119.5 573.45 130.25 573.45 143.5C573.45 156.75 584.19 167.5 597.45 167.5C610.7 167.5 621.45 156.75 621.45 143.5C621.45 130.25 610.7 119.5 597.45 119.5ZM725.45 119.5C712.19 119.5 701.45 130.25 701.45 143.5C701.45 156.75 712.19 167.5 725.45 167.5C738.7 167.5 749.45 156.75 749.45 143.5C749.45 130.25 738.7 119.5 725.45 119.5Z"/></svg></g><path class="k" d="M146 86h78v6h-78z"/><path class="gs g" stroke-width="4" d="M118 84C126 76 146 80 146 92C146 100 136 104 124 102L112 101L118 126L122 134L98 136L96 130L106 126L96 98C93 88 104 84 118 84z"/><path class="k" d="M118 84C126 76 146 80 146 92C146 100 136 104 124 102L112 101L118 126L122 134L98 136L96 130L106 126L96 98C93 88 104 84 118 84z"/><path class="gs g" stroke-width="4" d="M110 40C122 34 136 42 142 56C147 70 149 80 148 92L118 94C118 80 112 70 108 60C104 52 104 44 110 40z"/><path class="k" d="M110 40C122 34 136 42 142 56C147 70 149 80 148 92L118 94C118 80 112 70 108 60C104 52 104 44 110 40z"/><path class="gs g" stroke-width="4" d="M112 44C122 40 130 50 126 58L116 76L92 73L88 64L108 63L110 56z"/><path class="k" d="M112 44C122 40 130 50 126 58L116 76L92 73L88 64L108 63L110 56z"/><path class="gs g" stroke-width="4" d="M88 24C88 8 100 0 113 1C127 2 135 12 134 25C133 35 128 41 118 42H98C92 40 90 36 91 31z"/><path class="k" d="M88 24C88 8 100 0 113 1C127 2 135 12 134 25C133 35 128 41 118 42H98C92 40 90 36 91 31z"/><path class="g" d="M89 18L112 14L114 25L90 29z"/></svg></div><h3>نأكد الميعاد</h3><p>بنرد عليك ونثبّت اليوم والساعة.</p></div>
     <div class="stop"><div class="art"><svg class="ca" viewBox="0 0 176 66" aria-hidden="true"><g transform="translate(0 66) scale(1 1)"><path class="k" d="M2 -14C0 -30 4 -36 14 -38L40 -41L62 -62C64 -64 67 -65 70 -65H112C116 -65 119 -64 122 -61L140 -42L164 -38C171 -36 173 -32 173 -26V-14z"/><path class="g" d="M49 -42L67 -58H85V-42z"/><path class="g" d="M91 -58H110L126 -42H91z"/><path class="gs" stroke-width="2" d="M88 -40V-18M50 -38L52 -20M130 -38L128 -26"/><path class="g" d="M3 -32h9v7h-10z"/><path class="g" d="M164 -32h8v7h-8z"/><path class="gs" stroke-width="2.5" d="M94 -34h9M56 -34h9"/><path class="ks" stroke-width="2.5" d="M60 -44L70 -55M68 -44L78 -55M100 -44L106 -52"/><circle class="g" cx="36" cy="-13" r="17.5"/><circle class="k" cx="36" cy="-13" r="13.5"/><circle class="g" cx="36" cy="-13" r="7"/><circle class="k" cx="36" cy="-13" r="3"/><circle class="g" cx="138" cy="-13" r="17.5"/><circle class="k" cx="138" cy="-13" r="13.5"/><circle class="g" cx="138" cy="-13" r="7"/><circle class="k" cx="138" cy="-13" r="3"/></g></svg></div><h3>نيجي للعربية</h3><p>بنغسلها من جوه ومن بره، وإنت في يومك.</p></div>
   </div>
+</div></section>
+
+<section class="faq" id="faq" data-band><div class="wrap">
+  <h2>قبل ما تسأل</h2>
+  <details><summary>السعر ممكن يزيد؟</summary><p>الغسيل الداخلي والخارجي بـ ١٥٠ جنيه. لو طلبت حاجة زيادة، هتعرف سعرها وتوافق عليه قبل ما نبدأ.</p></details>
+  <details><summary>لازم أكون موجود؟</summary><p>لازم حد يفتح العربية عشان ننضّفها من جوه. ممكن تكون إنت أو حد من طرفك.</p></details>
+  <details><summary>أقدر أغيّر الميعاد أو ألغي؟</summary><p>آه، ببلاش قبل ما نتحرك. ابعتلنا على نفس المحادثة.</p></details>
+  <details><summary>بتيجوا فين؟</summary><p>دمياط الجديدة بس دلوقتي: البيت، أو الشغل، أو أي مكان ينفع نقف فيه جنب العربية.</p></details>
+  <details><summary>لو الغسيل ما عجبنيش؟</summary><p>ابعتلنا إيه اللي حصل وصورة لو تقدر، وهنتابع معاك لحد ما تتحل. <a href="https://wa.me/201033236699?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D8%BA%D8%B3%D9%8A%D9%84%20%D9%88%D8%A7%D8%B4%D9%88%3A%20" target="_blank" rel="noopener">بلّغ عن مشكلة</a></p></details>
+  <details><summary>عندي أكتر من عربية، أو شركة؟</summary><p>قولنا العدد والمكان على واتساب، ونتفق على المواعيد والسعر.</p></details>
+  <details><summary>بتغسلوا سجاد أو بتغيّروا زيت؟</summary><p>لسه لأ. دلوقتي بنغسل العربيات بس.</p></details>
+  <details><summary>بياناتي بتروح فين؟</summary><p>اللي بتكتبه بيتبعت لينا على واتساب لما تدوس إرسال. والصفحة بتفتكر آخر طلب على جهازك إنت بس، وتقدر تمسحه.</p></details>
 </div></section>
 </main>
 
@@ -186,7 +216,7 @@ footer .last p:first-child{flex:1 1 auto;font-weight:700;font-size:clamp(28px,4v
   const PHONE = 'https://wa.me/201033236699';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const slot = $('slot'), track = $('track'), street = $('street'), moto = $('moto'), turn = $('turn'), blogo = $('blogo');
-  const day = $('d'), time = $('t'), place = $('w'), send = $('send'), err = $('err'), bar = $('bar');
+  const day = $('d'), time = $('t'), place = $('w'), car = $('c'), extra = $('x'), send = $('send'), err = $('err'), bar = $('bar');
   const bands = [...document.querySelectorAll('[data-band]')], wheels = [...moto.querySelectorAll('.w')];
 
   const ar = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -290,18 +320,25 @@ footer .last p:first-child{flex:1 1 auto;font-weight:700;font-size:clamp(28px,4v
     if (keep) day.value = keep;
   }
   function link() {
-    const msg = `أهلًا واشو، عايز غسيل داخلي وخارجي يوم ${day.value} الساعة ${clock(start)} ${half(start)}. العربية في: ${place.value.trim()}.`;
+    const when = `${day.value}، من ${clock(start)} ${half(start)} لـ ${clock(start + 120)} ${half(start + 120)}`, more = extra.value.trim();
+    $('sumWhen').textContent = when;
+    const msg = `أهلًا واشو، عايز أحجز غسيل داخلي وخارجي بـ ١٥٠ جنيه.\nالميعاد: ${when}.\nالعربية: ${car.value.trim()}.\nالمكان: ${place.value.trim()}.${more ? `\nللوصول: ${more}.` : ''}`;
     send.href = PHONE + '?text=' + encodeURIComponent(msg);
   }
   time.addEventListener('change', () => go(+time.value));
   day.addEventListener('change', link);
-  place.addEventListener('input', () => { if (place.value.trim()) { err.textContent = ''; place.removeAttribute('aria-invalid'); } link(); });
+  for (const el of [car, place, extra]) el.addEventListener('input', () => { if (el.value.trim()) { err.textContent = ''; el.removeAttribute('aria-invalid'); } link(); });
+  /* last request, kept on this device only, so the next booking is one tap */
+  const LAST_KEY = 'washoo-last';
+  try { const l = JSON.parse(localStorage.getItem(LAST_KEY)); if (l) { car.value = l.car || ''; place.value = l.place || ''; extra.value = l.extra || ''; $('kept').hidden = false; } } catch (e) {}
+  $('wipe').addEventListener('click', () => { try { localStorage.removeItem(LAST_KEY); } catch (e) {} car.value = place.value = extra.value = ''; $('kept').hidden = true; link(); car.focus(); });
   send.addEventListener('click', e => {
     link();
-    if (place.value.trim()) return;
+    const miss = !car.value.trim() ? car : !place.value.trim() ? place : null;
+    if (!miss) { try { localStorage.setItem(LAST_KEY, JSON.stringify({ car: car.value.trim(), place: place.value.trim(), extra: extra.value.trim() })); } catch (x) {} return; }
     e.preventDefault();
-    err.textContent = 'اكتب مكان العربية الأول.';
-    place.setAttribute('aria-invalid', 'true'); place.focus();
+    err.textContent = miss === car ? 'اكتب نوع العربية ولونها عشان نعرفها.' : 'اكتب مكان العربية الأول.';
+    miss.setAttribute('aria-invalid', 'true'); miss.focus();
   });
   $('form').addEventListener('submit', e => { e.preventDefault(); send.click(); });
 

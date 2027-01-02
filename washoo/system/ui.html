@@ -41,6 +41,19 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 .co select{width:100%;min-height:48px;background:var(--k);color:var(--w);border:2px solid var(--l);padding:0 10px;font-size:17px}
 .sheet{position:sticky;bottom:0;background:var(--w);border-top:3px solid var(--k);padding:16px 20px}
 .ck{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}.ck input{width:24px;height:24px;accent-color:#DFFF3D;flex:none}
+[hidden]{display:none!important}.nav{display:flex;gap:6px}.nav .alt{padding:6px 10px}.tight{align-items:center}.tight>*{flex:0 0 auto}.tight .muted{margin-inline-start:auto}
+[aria-pressed=true].alt{background:var(--k);color:var(--l);border-color:var(--k)}.chips>*{flex:0 1 auto}
+.lb{display:block;font-weight:600}.in>.lb+.field{margin-top:2px}.pay{border-top:2px solid var(--k)}.pay>p{padding:10px 4px}.full{color:var(--m);border-bottom:2px solid var(--k)}.full small{display:block;font-size:14px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pick label{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:56px;border:2px solid var(--k);font-weight:600;font-size:15px;line-height:1.35;padding:6px;cursor:pointer;position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}.pick label:has(:checked){background:var(--k);color:var(--l)}.pick label:has(:focus-visible){outline:3px solid var(--k);outline-offset:3px}.pick small{display:block;font-weight:400}.pick .alt{padding:6px}
+.ticks li{padding:7px 26px 7px 0;position:relative;border-bottom:1px solid #d5d6ce}.ticks li::before{content:"";position:absolute;right:4px;top:12px;width:7px;height:13px;border:solid var(--k);border-width:0 3px 3px 0;transform:rotate(45deg)}.ticks .not{font-weight:600}.ticks .not::before{transform:none;border-width:0 0 3px;width:13px;height:9px}
+dl{margin:0;border-top:2px solid var(--k)}dl div{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #c9cabf}dt{flex:0 0 92px;color:var(--m)}dd{margin:0;flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}.link{border:0;background:none;min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.bill td:last-child{text-align:left;white-space:nowrap}.bill .sum td{font-weight:700;font-size:20px;border-bottom:2px solid var(--k)}
+.card>*+*{margin-top:10px}.card>p+p{margin-top:0}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.shots img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.file{display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.checks li{border-bottom:1px solid #4a4b43;padding:4px 0 10px}.co .checks select{min-height:44px;font-size:15px;border-width:1px}.co .row select{flex:1 1 130px;width:auto}
+.ct select{min-height:48px;background:var(--w);border:2px solid var(--k);padding:0 10px}.ct .ck input{accent-color:#111}.ct .ck{white-space:nowrap}.cu .ck input{accent-color:#111}.nb{width:84px;min-height:44px;border:2px solid var(--k);background:var(--w);padding:0 8px}td small{display:block;color:var(--m)}h4{margin:12px 0 6px;font-size:16px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.slots p{border:2px solid var(--k);padding:8px 10px;font-size:15px;background:var(--w)}.slots b{display:block}.slots .past{border-color:#c9cabf;color:var(--m);background:none}.slots .none{background:var(--k);color:var(--l)}
 @media(max-width:1099px){.tabs{display:flex;flex:1 1 100%;order:3}.tabs button{flex:1}.cols{display:block;height:auto;min-height:calc(100vh - 128px)}.pane{display:none;min-height:calc(100vh - 128px);overflow:visible}.pane.on{display:block}.ct canvas{height:330px}}
 @media(max-width:480px){.top{gap:12px;padding:8px 14px}.top svg{height:22px}.seg button{min-width:46px;padding:0 6px}.top .clock{font-size:14px}}
 </style></head><body>
@@ -48,14 +61,18 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div class="sp"><span class="clock" id="clock"></span><div class="seg" id="speed" role="group" aria-label="سرعة الوقت"><button data-v="0">وقّف</button><button data-v="1">×١</button><button data-v="20" aria-pressed="true">×٢٠</button></div></div>
 <div class="seg tabs" id="tabs"><button data-t="cu" aria-pressed="true">العميل</button><button data-t="co">المندوب</button><button data-t="ct">التحكم</button></div></header>
 <main class="cols">
-<section class="pane cu on" id="cu" aria-label="العميل"><div class="who"><span>العميل</span><button class="alt" data-a="support">الدعم</button></div><canvas id="m1" aria-label="خريطة العميل"></canvas><div class="in" id="v1" aria-live="polite"></div></section>
+<section class="pane cu on" id="cu" aria-label="العميل"><div class="who"><span>العميل</span><div class="nav"><button class="alt" data-a="orders">طلباتي</button><button class="alt" data-a="account" id="acct">دخول</button><button class="alt" data-a="support">الدعم</button></div></div><canvas id="m1" aria-label="خريطة العميل"></canvas><div class="in" id="v1" aria-live="polite"></div></section>
 <section class="pane ct" id="ct" aria-label="غرفة التحكم"><canvas id="m2" aria-label="خريطة كل المناديب"></canvas><div class="grid">
+<section class="wide"><h3>الأوردرات</h3><div class="row chips" id="ofilter"></div><div id="orders" class="scroll"></div><div id="odetail"></div></section>
 <section class="wide"><h3>مين خد آخر أوردر وليه</h3><div id="why"></div></section>
 <section><h3>نصيب كل مندوب</h3><div id="team" class="scroll"></div></section>
 <section><h3>محتاج قرار منك</h3><div id="todo"></div></section>
+<section class="wide"><h3>أماكن المواعيد</h3><p class="muted">٧٠٪ من المناديب للحجز المسبق، والباقي للطلب الفوري والتأخير.</p><div id="slots"></div></section>
+<section class="wide"><h3>الخدمات والأسعار</h3><p class="muted">أي خدمة مقفولة هنا مش بتظهر للعميل. السعر الجديد بيمشي على الطلبات الجديدة بس.</p><div id="shop"></div></section>
+<section class="wide"><h3>العملاء</h3><div id="people"></div></section>
 <section class="wide"><h3>جرّب الأعطال</h3><div class="lab" id="lab"><button data-f="tap">العميل داس «ادفع» ١٠ مرات</button><button data-f="bank">البنك رد مرتين على نفس الدفعة</button><button data-f="amount">البنك رجّع مبلغ غلط</button><button data-f="late">دفعة قديمة وصلت بعد ما دفع بطريقة تانية</button><button data-f="ten">١٠ أوردرات في نفس اللحظة</button><button data-f="net">النت قطع عند مندوب في الطريق</button><button data-f="mute">مندوب ما ردش على الأوردر</button><button data-f="refund">عميل دفع وبعدين لغى</button></div><p class="say" id="labout" aria-live="polite">اختار عطل، والنتيجة هتظهر هنا.</p></section>
 <section class="wide"><h3>الأقرب بس، ولا العادل؟</h3><p>نفس ٢٠ يوم شغل تجريبي بالطريقتين: ٨ مناديب و٤٠ أوردر في اليوم.</p><button class="alt" id="cmp">شغّل المقارنة</button><div id="cmpout" class="scroll"></div></section>
 <section class="wide"><h3>سجل كل حاجة حصلت</h3><ol class="log" id="log"></ol></section></div></section>
 <section class="pane co" id="co" aria-label="المندوب"><div class="who"><span>المندوب</span></div><div class="in" id="v2"></div></section>
 </main>
-<script>@CORE@</script><script>@MAP@</script><script>@SIM@</script><script>@APP@</script></body></html>
+<script>@CORE@</script><script>@CATALOG@</script><script>@MAP@</script><script>@SIM@</script><script>@APP@</script></body></html>

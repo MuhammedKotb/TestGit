@@ -41,6 +41,19 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 .co select{width:100%;min-height:48px;background:var(--k);color:var(--w);border:2px solid var(--l);padding:0 10px;font-size:17px}
 .sheet{position:sticky;bottom:0;background:var(--w);border-top:3px solid var(--k);padding:16px 20px}
 .ck{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}.ck input{width:24px;height:24px;accent-color:#DFFF3D;flex:none}
+[hidden]{display:none!important}.nav{display:flex;gap:6px}.nav .alt{padding:6px 10px}.tight{align-items:center}.tight>*{flex:0 0 auto}.tight .muted{margin-inline-start:auto}
+[aria-pressed=true].alt{background:var(--k);color:var(--l);border-color:var(--k)}.chips>*{flex:0 1 auto}
+.lb{display:block;font-weight:600}.in>.lb+.field{margin-top:2px}.pay{border-top:2px solid var(--k)}.pay>p{padding:10px 4px}.full{color:var(--m);border-bottom:2px solid var(--k)}.full small{display:block;font-size:14px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pick label{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:56px;border:2px solid var(--k);font-weight:600;font-size:15px;line-height:1.35;padding:6px;cursor:pointer;position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}.pick label:has(:checked){background:var(--k);color:var(--l)}.pick label:has(:focus-visible){outline:3px solid var(--k);outline-offset:3px}.pick small{display:block;font-weight:400}.pick .alt{padding:6px}
+.ticks li{padding:7px 26px 7px 0;position:relative;border-bottom:1px solid #d5d6ce}.ticks li::before{content:"";position:absolute;right:4px;top:12px;width:7px;height:13px;border:solid var(--k);border-width:0 3px 3px 0;transform:rotate(45deg)}.ticks .not{font-weight:600}.ticks .not::before{transform:none;border-width:0 0 3px;width:13px;height:9px}
+dl{margin:0;border-top:2px solid var(--k)}dl div{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #c9cabf}dt{flex:0 0 92px;color:var(--m)}dd{margin:0;flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}.link{border:0;background:none;min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.bill td:last-child{text-align:left;white-space:nowrap}.bill .sum td{font-weight:700;font-size:20px;border-bottom:2px solid var(--k)}
+.card>*+*{margin-top:10px}.card>p+p{margin-top:0}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.shots img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.file{display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.checks li{border-bottom:1px solid #4a4b43;padding:4px 0 10px}.co .checks select{min-height:44px;font-size:15px;border-width:1px}.co .row select{flex:1 1 130px;width:auto}
+.ct select{min-height:48px;background:var(--w);border:2px solid var(--k);padding:0 10px}.ct .ck input{accent-color:#111}.ct .ck{white-space:nowrap}.cu .ck input{accent-color:#111}.nb{width:84px;min-height:44px;border:2px solid var(--k);background:var(--w);padding:0 8px}td small{display:block;color:var(--m)}h4{margin:12px 0 6px;font-size:16px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.slots p{border:2px solid var(--k);padding:8px 10px;font-size:15px;background:var(--w)}.slots b{display:block}.slots .past{border-color:#c9cabf;color:var(--m);background:none}.slots .none{background:var(--k);color:var(--l)}
 @media(max-width:1099px){.tabs{display:flex;flex:1 1 100%;order:3}.tabs button{flex:1}.cols{display:block;height:auto;min-height:calc(100vh - 128px)}.pane{display:none;min-height:calc(100vh - 128px);overflow:visible}.pane.on{display:block}.ct canvas{height:330px}}
 @media(max-width:480px){.top{gap:12px;padding:8px 14px}.top svg{height:22px}.seg button{min-width:46px;padding:0 6px}.top .clock{font-size:14px}}
 </style></head><body>
@@ -48,11 +61,15 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div class="sp"><span class="clock" id="clock"></span><div class="seg" id="speed" role="group" aria-label="سرعة الوقت"><button data-v="0">وقّف</button><button data-v="1">×١</button><button data-v="20" aria-pressed="true">×٢٠</button></div></div>
 <div class="seg tabs" id="tabs"><button data-t="cu" aria-pressed="true">العميل</button><button data-t="co">المندوب</button><button data-t="ct">التحكم</button></div></header>
 <main class="cols">
-<section class="pane cu on" id="cu" aria-label="العميل"><div class="who"><span>العميل</span><button class="alt" data-a="support">الدعم</button></div><canvas id="m1" aria-label="خريطة العميل"></canvas><div class="in" id="v1" aria-live="polite"></div></section>
+<section class="pane cu on" id="cu" aria-label="العميل"><div class="who"><span>العميل</span><div class="nav"><button class="alt" data-a="orders">طلباتي</button><button class="alt" data-a="account" id="acct">دخول</button><button class="alt" data-a="support">الدعم</button></div></div><canvas id="m1" aria-label="خريطة العميل"></canvas><div class="in" id="v1" aria-live="polite"></div></section>
 <section class="pane ct" id="ct" aria-label="غرفة التحكم"><canvas id="m2" aria-label="خريطة كل المناديب"></canvas><div class="grid">
+<section class="wide"><h3>الأوردرات</h3><div class="row chips" id="ofilter"></div><div id="orders" class="scroll"></div><div id="odetail"></div></section>
 <section class="wide"><h3>مين خد آخر أوردر وليه</h3><div id="why"></div></section>
 <section><h3>نصيب كل مندوب</h3><div id="team" class="scroll"></div></section>
 <section><h3>محتاج قرار منك</h3><div id="todo"></div></section>
+<section class="wide"><h3>أماكن المواعيد</h3><p class="muted">٧٠٪ من المناديب للحجز المسبق، والباقي للطلب الفوري والتأخير.</p><div id="slots"></div></section>
+<section class="wide"><h3>الخدمات والأسعار</h3><p class="muted">أي خدمة مقفولة هنا مش بتظهر للعميل. السعر الجديد بيمشي على الطلبات الجديدة بس.</p><div id="shop"></div></section>
+<section class="wide"><h3>العملاء</h3><div id="people"></div></section>
 <section class="wide"><h3>جرّب الأعطال</h3><div class="lab" id="lab"><button data-f="tap">العميل داس «ادفع» ١٠ مرات</button><button data-f="bank">البنك رد مرتين على نفس الدفعة</button><button data-f="amount">البنك رجّع مبلغ غلط</button><button data-f="late">دفعة قديمة وصلت بعد ما دفع بطريقة تانية</button><button data-f="ten">١٠ أوردرات في نفس اللحظة</button><button data-f="net">النت قطع عند مندوب في الطريق</button><button data-f="mute">مندوب ما ردش على الأوردر</button><button data-f="refund">عميل دفع وبعدين لغى</button></div><p class="say" id="labout" aria-live="polite">اختار عطل، والنتيجة هتظهر هنا.</p></section>
 <section class="wide"><h3>الأقرب بس، ولا العادل؟</h3><p>نفس ٢٠ يوم شغل تجريبي بالطريقتين: ٨ مناديب و٤٠ أوردر في اليوم.</p><button class="alt" id="cmp">شغّل المقارنة</button><div id="cmpout" class="scroll"></div></section>
 <section class="wide"><h3>سجل كل حاجة حصلت</h3><ol class="log" id="log"></ol></section></div></section>
@@ -73,6 +90,14 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
     lostSeconds: 300,       // no signal before arrival: take the order back
     leadMinutes: 40,        // booked orders start looking this long before the slot
     payTimeout: 600,        // an online payment left open this long is closed
+    openHour: 10, closeHour: 22, windowHours: 2,
+    slotShare: 0.7,         // part of the team that may be booked ahead; the rest covers "now" orders and delays
+    slotLead: 15,           // a booked window starts looking for a courier this long before it opens
+    holdSeconds: 1800,      // an unpaid booking gives its place back after this
+    graceMinutes: 10,       // added to the first arrival time we promise on a "now" order
+    maxPhotos: 4,
+    codeSeconds: 300, codeTries: 5, codeGap: 60, codesPerHour: 5,
+    requireLogin: false,    // the live service turns this on: no booking without a confirmed number or email
     mode: 'fair'            // 'nearest' exists only to compare against
   };
   const METHODS = {
@@ -93,7 +118,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   function create(opts = {}) {
     const cfg = { ...CONFIG, ...opts.config };
     const eta = opts.eta;                       // (courier, order) => minutes, or Infinity
-    const S = { couriers: new Map(), orders: new Map(), payments: new Map(), tickets: new Map(), log: [] };
+    const cat = JSON.parse(JSON.stringify(opts.catalog || { services: [], addons: [], sizes: [], zones: [], discount: 0 }));
+    const S = { catalog: cat, couriers: new Map(), orders: new Map(), payments: new Map(), tickets: new Map(), customers: new Map(), log: [] };
     const orderKeys = new Map(), payKeys = new Map(), refs = new Map(), gatewayEvents = new Set(), ticketKeys = new Map();
     let seq = 0, now = 0;
     const id = p => p + (++seq);
@@ -131,6 +157,121 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
       say('order_placed', { order: o.id });
       return yes({ order: o });
     }
+
+
+    /* ---- customers: a code instead of a password, and only the details the service needs ---- */
+    const logins = new Map(), people = new Map();                // target -> its latest code; target -> customer id
+    const digits = v => String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    function phoneOf(v) { const p = digits(v).replace(/[\s()-]/g, '').replace(/^(\+|00)?20(?=1)/, '0'); return /^01[0125]\d{8}$/.test(p) ? p : null; }
+    function emailOf(v) { const e = digits(v).trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) ? e : null; }
+    /* returns the code to whoever sends it (SMS, WhatsApp, email). The real server must never pass it back to the browser */
+    function requestCode(to, t = now) {
+      clock(t); const target = String(to || '').includes('@') ? emailOf(to) : phoneOf(to); if (!target) return no('BAD_CONTACT');
+      const old = logins.get(target), sent = old ? old.sent.filter(x => now - x < 3600) : [];
+      if (sent.length && now - sent[sent.length - 1] < cfg.codeGap) return no('WAIT', { seconds: Math.ceil(cfg.codeGap - (now - sent[sent.length - 1])) });
+      if (sent.length >= cfg.codesPerHour) return no('TOO_MANY');
+      const code = String(opts.code ? opts.code() : crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+      logins.set(target, { code, until: now + cfg.codeSeconds, tries: 0, sent: [...sent, now] }); return yes({ target, code });
+    }
+    function verifyCode(target, code, t = now) {
+      clock(t); const l = logins.get(target); if (!l || !l.code) return no('NO_CODE'); if (now > l.until) return no('EXPIRED'); if (l.tries >= cfg.codeTries) return no('LOCKED');
+      if (digits(code).trim() !== l.code) { l.tries++; return no(l.tries >= cfg.codeTries ? 'LOCKED' : 'WRONG_CODE', { left: cfg.codeTries - l.tries }); }
+      l.code = null; let c = S.customers.get(people.get(target)); const fresh = !c;
+      if (!c) { const mail = target.includes('@'); c = { id: id('U'), name: '', phone: mail ? '' : target, email: mail ? target : '', verified: target, created: now, marketing: false, consents: [], cars: [], places: [] }; S.customers.set(c.id, c); people.set(target, c.id); say('customer_new', { customer: c.id }); }
+      return yes({ customer: c, fresh });
+    }
+    /* the contact they log in with cannot be edited here, or anyone could take over another person's account */
+    function saveProfile(uid, { name, phone }, t = now) {
+      clock(t); const c = S.customers.get(uid); if (!c) return no('LOGIN'); name = String(name || '').trim(); if (!name) return no('NO_NAME');
+      const p = c.verified === c.phone ? c.phone : phoneOf(phone); if (!p) return no('BAD_PHONE'); c.name = name; c.phone = p; return yes({ customer: c });
+    }
+    function setMarketing(uid, on, t = now) { clock(t); const c = S.customers.get(uid); if (!c) return no('LOGIN'); if (c.marketing !== !!on) { c.marketing = !!on; c.consents.push({ on: !!on, at: now }); } return yes(); }
+    /* orders stay for the accounts, without the person */
+    function forget(uid, t = now) {
+      clock(t); const c = S.customers.get(uid); if (!c) return no('LOGIN'); const mine = [...S.orders.values()].filter(o => o.customer === uid);
+      if (mine.some(o => !['done', 'cancelled'].includes(o.status) || payOf(o.id).some(p => ['refund_due', 'mismatch', 'review'].includes(p.status)))) return no('HAS_ORDER');
+      mine.forEach(o => { o.customer = null; o.address = o.notes = o.car = ''; o.photos = []; }); S.tickets.forEach(k => { if (k.customer === uid) { k.customer = null; k.messages = []; k.status = 'closed'; } });
+      people.delete(c.verified); logins.delete(c.verified); S.customers.delete(uid); say('customer_deleted', {}); return yes();
+    }
+
+    /* ---- catalogue: prices are worked out here, never by a screen ---- */
+    const whole = v => Number.isInteger(v) && v > 0;
+    function setService(sid, patch, t = now) {
+      clock(t); const s = cat.services.find(x => x.id === sid); if (!s) return no('NO_SERVICE');
+      const n = { ...s, ...patch };
+      for (const f of ['price', 'minutes']) if (n[f] !== null && !whole(n[f])) return no('BAD_NUMBER');
+      if (n.on && s.kind !== 'wash') return no('NO_FLOW');               // carpets and oil have no working path yet
+      if (n.on && !(n.price && n.minutes)) return no('NOT_READY');
+      s.price = n.price; s.minutes = n.minutes; s.on = !!n.on; say('service_changed', { service: sid }); return yes({ service: s });
+    }
+    function setAddon(aid, patch, t = now) {
+      clock(t); const a = cat.addons.find(x => x.id === aid); if (!a) return no('NO_ADDON');
+      const n = { ...a, ...patch }; if (n.price !== null && !whole(n.price)) return no('BAD_NUMBER'); if (n.on && !n.price) return no('NOT_READY');
+      a.price = n.price; a.on = !!n.on; say('service_changed', { service: aid }); return yes({ addon: a });
+    }
+    function setExtra(size, extra, t = now) { clock(t); const z = cat.sizes.find(x => x.id === size); if (!z) return no('NO_SIZE'); if (!(extra === 0 || whole(extra))) return no('BAD_NUMBER'); z.extra = extra; say('service_changed', { service: size }); return yes(); }
+    function setDiscount(v, t = now) { clock(t); if (!(v === 0 || whole(v))) return no('BAD_NUMBER'); cat.discount = v; say('service_changed', { service: 'discount' }); return yes(); }
+    function setZone(zid, on, t = now) { clock(t); const z = cat.zones.find(x => x.id === zid); if (!z) return no('NO_ZONE'); z.on = !!on; say('service_changed', { service: zid }); return yes(); }
+    function quote({ service, size, addons = [] }) {
+      const s = cat.services.find(x => x.id === service && x.on), z = cat.sizes.find(x => x.id === size);
+      if (!s) return no('NO_SERVICE'); if (!z) return no('NO_SIZE');
+      const lines = [{ name: s.name, amount: s.price }]; if (z.extra) lines.push({ name: 'فرق حجم: ' + z.name, amount: z.extra });
+      for (const aid of new Set(addons)) { const a = cat.addons.find(x => x.id === aid && x.on); if (!a) return no('NO_ADDON'); lines.push({ name: a.name, amount: a.price }); }
+      const sum = lines.reduce((n, l) => n + l.amount, 0), off = Math.min(cat.discount, sum - 1);
+      if (off > 0) lines.push({ name: 'خصم', amount: -off });
+      return yes({ lines, total: sum - Math.max(0, off), minutes: s.minutes, service: s });
+    }
+
+    /* ---- appointments: two-hour windows with a real limit ---- */
+    const DAY = 86400, span = cfg.windowHours * 3600;
+    const taken = at => { let n = 0; for (const o of S.orders.values()) if (o.at === at && o.until && o.status !== 'cancelled') n++; return n; };
+    const room = () => S.couriers.size ? Math.max(1, Math.floor(S.couriers.size * cfg.slotShare)) : 0;
+    function slots(day = 0) {
+      const base = (Math.floor(now / DAY) + day) * DAY, out = [];
+      for (let h = cfg.openHour; h + cfg.windowHours <= cfg.closeHour; h += cfg.windowHours) { const at = base + h * 3600; out.push({ at, until: at + span, left: at <= now ? 0 : Math.max(0, room() - taken(at)), past: at <= now }); }
+      return out;
+    }
+    const openNow = () => { const h = now % DAY / 3600; return h >= cfg.openHour && h <= cfg.closeHour - cfg.windowHours; };
+    function slotProblem(at) { const d = Math.floor(at / DAY) - Math.floor(now / DAY), s = d >= 0 && slots(d).find(x => x.at === at); return !s || s.past ? 'BAD_SLOT' : s.left ? null : 'SLOT_FULL'; }
+
+    /* the customer's booking. `expect` is the total they saw: if the price moved meanwhile we ask again instead of surprising them */
+    function book(b, t = now) {
+      clock(t); if (!b.key) return no('NO_KEY');
+      if (orderKeys.has(b.key)) return yes({ order: S.orders.get(orderKeys.get(b.key)), repeated: true });
+      const q = quote(b), text = v => String(v || '').trim(); if (!q.ok) return q;
+      if (cfg.requireLogin && !b.staff) { const c = S.customers.get(b.customer); if (!c) return no('LOGIN'); if (!c.name) return no('NO_NAME'); if (!c.phone) return no('BAD_PHONE'); }
+      if (!text(b.car)) return no('NO_CAR');
+      if (!cat.zones.some(z => z.id === b.zone && z.on)) return no('NO_ZONE');
+      if (!text(b.address)) return no('NO_ADDRESS');
+      if (q.service.inside && !['me', 'other'].includes(b.access)) return no('NO_ACCESS');
+      const at = b.at ?? null, bad = at === null ? (b.staff || openNow() ? null : 'CLOSED') : slotProblem(at); if (bad) return no(bad);
+      if (b.expect !== undefined && b.expect !== q.total) return no('PRICE_CHANGED', { total: q.total });
+      const r = placeOrder({ key: b.key, customer: b.customer, place: b.place, price: q.total, at }, now); if (!r.ok) return r;
+      const names = [...new Set(b.addons || [])].map(a => cat.addons.find(x => x.id === a).name);
+      Object.assign(r.order, { service: q.service.id, serviceName: q.service.name, size: b.size, addons: [...new Set(b.addons || [])], car: text(b.car), zone: b.zone, address: text(b.address), notes: text(b.notes), access: q.service.inside ? b.access : null,
+        lines: q.lines, minutes: q.minutes, until: at === null ? null : at + span, lead: cfg.slotLead, late: null, slip: null, photos: [], checks: [...q.service.checks, ...names].map(name => ({ name, state: null })) });
+      const c = S.customers.get(b.customer);                  // remembered for the next booking
+      if (c) {
+        c.cars = [{ car: r.order.car, size: b.size }, ...c.cars.filter(x => x.car !== r.order.car)].slice(0, 5);
+        const old = c.places.find(x => x.address === r.order.address);
+        c.places = [{ label: text(b.label) || (old && old.label) || '', place: b.place, zone: b.zone, address: r.order.address, notes: r.order.notes }, ...c.places.filter(x => x !== old)].slice(0, 6);
+      }
+      return yes({ order: r.order });
+    }
+    const MOVABLE = new Set(['unpaid', 'searching', 'offered', 'assigned']);
+    function detach(o) { if (!o.courier) return; const c = S.couriers.get(o.courier), since = c.waitingSince; release(c); c.waitingSince = since ?? now; o.courier = null; o.offer = null; o.status = 'searching'; }
+    function reschedule(oid, at, t = now) {
+      clock(t); const o = S.orders.get(oid); if (!o) return no('NO_ORDER'); if (!MOVABLE.has(o.status)) return no('TOO_LATE');
+      if (o.at === at) return yes({ repeated: true }); const bad = slotProblem(at); if (bad) return no(bad);
+      detach(o); Object.assign(o, { at, until: at + span, late: null, slip: null, passed: [], alerted: false }); say('rescheduled', { order: oid }); return yes({ order: o });
+    }
+    function relocate(oid, { place, address, notes = '', zone }, t = now) {
+      clock(t); const o = S.orders.get(oid); if (!o) return no('NO_ORDER'); if (!MOVABLE.has(o.status)) return no('TOO_LATE');
+      if (!String(address || '').trim()) return no('NO_ADDRESS'); if (!cat.zones.some(z => z.id === zone && z.on)) return no('NO_ZONE');
+      if (place !== o.place) { detach(o); o.passed = []; }
+      Object.assign(o, { place, zone, address: address.trim(), notes: String(notes).trim() }); say('moved', { order: oid }); return yes({ order: o });
+    }
+
     const byOrder = new Map(), payOf = oid => byOrder.get(oid) || [];
     const livePay = oid => payOf(oid).find(p => LIVE_PAY.has(p.status));
     const ready = o => { if (o.status === 'unpaid') { o.status = 'searching'; o.searchingSince = now; say('searching', { order: o.id }); } };
@@ -211,17 +352,29 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
         if (!o.alerted) { o.alerted = true; say('no_courier', { order: o.id }); }
         return false;
       }
-      const top = list[0], c = S.couriers.get(top.courier);
+      return give(o, list[0], list);
+    }
+    function give(o, top, list, by) {
+      const c = S.couriers.get(top.courier);
       if (c.lock) return false;
       c.lock = o.id;                                         // locked from the offer, not from the acceptance
       o.status = 'offered'; o.courier = c.id; o.offer = { until: now + cfg.offerSeconds, ranking: list };
-      o.why = { ...top, nearest: list.reduce((a, b) => b.eta < a.eta ? b : a) };
+      o.why = { ...top, by, nearest: list.reduce((a, b) => b.eta < a.eta ? b : a) };
       say('offered', { order: o.id, courier: c.id, eta: top.eta, nearest: o.why.nearest.courier });
       return true;
     }
+    /* staff may pick the courier by hand; the same lock still applies */
+    function assign(oid, cid, t = now) {
+      clock(t); const o = S.orders.get(oid), c = S.couriers.get(cid); if (!o || !c) return no('NOT_FOUND');
+      if (o.status !== 'searching') return no('NOT_WAITING');
+      if (o.at !== null && now < o.at - (o.lead ?? cfg.leadMinutes) * 60) return no('TOO_EARLY');
+      if (!c.online || c.lock || now - c.lastSeen > cfg.staleSeconds) return no('COURIER_BUSY');
+      o.passed = o.passed.filter(x => x !== cid); const list = rank(o), top = list.find(r => r.courier === cid); if (!top) return no('COURIER_BUSY');
+      give(o, top, [top, ...list.filter(r => r !== top)], 'staff'); return yes({ order: o });
+    }
     function takeBack(o, type) {
       const c = S.couriers.get(o.courier);
-      o.passed.push(c.id); o.status = 'searching'; o.courier = null; o.offer = null;
+      o.passed.push(c.id); o.status = 'searching'; o.courier = null; o.offer = null; o.slip = null;
       const since = c.waitingSince; release(c);
       if (type === 'declined') c.waitingSince = since === null ? now : since;   // saying no is allowed and costs nothing
       say(type, { order: o.id, courier: c.id });
@@ -234,8 +387,26 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
       if (now > o.offer.until) { c.missed++; takeBack(o, 'missed'); return no('OFFER_GONE'); }
       c.lastSeen = now;
       if (!accept) { c.declines++; takeBack(o, 'declined'); return yes(); }
-      o.status = 'assigned'; o.times.assigned = now; o.alerted = false; say('assigned', { order: oid, courier: cid });
+      o.status = 'assigned'; o.times.assigned = now; o.alerted = false;
+      if (o.service && !o.until) o.until = now + (eta(c, o) + cfg.graceMinutes) * 60;       // the promise a "now" order is held to say('assigned', { order: oid, courier: cid });
       return yes({ order: o });
+    }
+    /* the courier says they will be late, before the customer has to ask */
+    function delay(cid, oid, minutes, why, t = now) {
+      clock(t); const o = S.orders.get(oid); if (!o || o.courier !== cid) return no('NOT_YOURS');
+      if (!['assigned', 'on_way'].includes(o.status)) return no('WRONG_STEP'); if (!whole(minutes)) return no('BAD_NUMBER');
+      o.slip = { minutes, why, at: now }; say('delay_reported', { order: oid, courier: cid, minutes, why }); return yes();
+    }
+    function mark(cid, oid, i, state, t = now) {
+      clock(t); const o = S.orders.get(oid); if (!o || o.courier !== cid) return no('NOT_YOURS'); if (o.status !== 'washing') return no('WRONG_STEP');
+      const c = (o.checks || [])[i]; if (!c) return no('NOT_FOUND'); c.state = state || null; return yes();       // 'ok', or why it was not done
+    }
+    /* arrived = before, washing = after. The server will store the file; `src` is whatever the screen can show */
+    function photo(cid, oid, src, t = now) {
+      clock(t); const o = S.orders.get(oid); if (!o || o.courier !== cid) return no('NOT_YOURS');
+      const when = { arrived: 'before', washing: 'after' }[o.status]; if (!when || !o.photos) return no('WRONG_STEP');
+      if (o.photos.filter(p => p.when === when).length >= cfg.maxPhotos) return no('ENOUGH_PHOTOS');
+      o.photos.push({ when, src, at: now }); say('photo', { order: oid, when }); return yes();
     }
     /* `to` is the state the courier's button names, so a double tap can never skip a step */
     function advance(cid, oid, to, { cashCollected = false } = {}, t = now) {
@@ -244,6 +415,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
       if (o.status === to) return yes({ repeated: true });
       if (NEXT[o.status] !== to) return no('WRONG_STEP');
       if (to === 'done') {
+        if (o.checks && o.checks.some(x => !x.state)) return no('CHECKLIST');
         let p = livePay(oid);
         if (!p) { if (!cashCollected) return no('COLLECT_CASH'); p = pay({ key: 'cash-' + oid, order: oid, method: 'cash' }, now).payment; }
         if (p.status === 'due') { if (!cashCollected) return no('COLLECT_CASH'); p.status = 'paid'; p.paidAt = now; p.collectedBy = cid; say('payment_paid', { order: oid, payment: p.id, method: 'cash', how: 'courier' }); }
@@ -253,23 +425,23 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
       if (to === 'done') { c.jobs++; release(c); }
       return yes({ order: o });
     }
-    function cancel(oid, by = 'customer', t = now) {
+    function cancel(oid, by = 'customer', t = now, why = null) {
       clock(t); const o = S.orders.get(oid); if (!o) return no('NO_ORDER');
       if (o.status === 'cancelled') return yes({ repeated: true });
       if (o.status === 'done' || (o.status === 'washing' && by !== 'staff')) return no('TOO_LATE');
       if (o.courier) { const c = S.couriers.get(o.courier); if (c.lock === oid) release(c); }
-      o.status = 'cancelled'; o.offer = null; say('cancelled', { order: oid, by });
+      o.status = 'cancelled'; o.offer = null; o.cancel = { by, why, at: now }; say('cancelled', { order: oid, by, why });
       payOf(oid).forEach(p => { if (p.status === 'paid') { p.status = 'refund_due'; say('refund_due', { order: oid, payment: p.id, why: 'order_cancelled' }); } else if (p.status === 'due') p.status = 'void'; });
       return yes();
     }
     function rate(oid, stars, t = now) { clock(t); const o = S.orders.get(oid); if (!o || o.status !== 'done') return no('NOT_DONE'); if (o.stars) return yes({ repeated: true }); if (![1, 2, 3, 4, 5].includes(stars)) return no('BAD_STARS'); o.stars = stars; say('rated', { order: oid, stars }); return yes(); }
 
     /* ---- support ---- */
-    function openTicket({ key, customer, type, order = null, text }, t = now) {
+    function openTicket({ key, customer, type, order = null, about = null, text }, t = now) {
       clock(t); text = String(text || '').trim();
       if (!text) return no('EMPTY'); if (!['problem', 'idea', 'question'].includes(type)) return no('BAD_TYPE');
       if (ticketKeys.has(key)) return yes({ ticket: S.tickets.get(ticketKeys.get(key)), repeated: true });
-      const k = { id: id('T'), customer, type, order, status: 'open', messages: [{ from: 'customer', text, at: now }], created: now };
+      const k = { id: id('T'), customer, type, order, about, status: 'open', messages: [{ from: 'customer', text, at: now }], created: now };
       S.tickets.set(k.id, k); ticketKeys.set(key, k.id); say('ticket_open', { ticket: k.id, order }); return yes({ ticket: k });
     }
     function reply(tid, from, text, t = now) {
@@ -295,7 +467,19 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
         if (quiet > cfg.staleSeconds && !c.silent) { c.silent = true; say('signal_lost', { order: o.id, courier: c.id }); }
         if (quiet > cfg.lostSeconds && (o.status === 'assigned' || o.status === 'on_way')) takeBack(o, 'taken_back');
       }
-      [...S.orders.values()].filter(o => o.status === 'searching' && (o.at === null || now >= o.at - cfg.leadMinutes * 60))
+      for (const o of S.orders.values()) {
+        if (!o.service) continue;
+        if (o.status === 'unpaid') {                          // an abandoned booking must not keep someone else out
+          const ps = payOf(o.id), last = ps.length ? ps[ps.length - 1].created : 0;
+          if (!livePay(o.id) && !ps.some(p => p.status === 'mismatch') && now - Math.max(o.created, last) > cfg.holdSeconds) cancel(o.id, 'system', now, 'no_payment');
+          continue;
+        }
+        if (!o.until || !['searching', 'offered', 'assigned', 'on_way'].includes(o.status)) continue;
+        const c = o.courier && S.couriers.get(o.courier), left = c ? Math.max(0, eta(c, o) - (o.status === 'on_way' ? (now - o.times.on_way) / 60 : 0)) : 10;
+        const over = Math.ceil((now + left * 60 - o.until) / 60);
+        if (over > 0) { const first = !o.late; o.late = { minutes: over, known: !!c }; if (first) say('late', { order: o.id, minutes: over }); }
+      }
+      [...S.orders.values()].filter(o => o.status === 'searching' && (o.at === null || now >= o.at - (o.lead ?? cfg.leadMinutes) * 60))
         .sort((a, b) => (a.at ?? a.searchingSince) - (b.at ?? b.searchingSince)).forEach(offer);
     }
     /* rules that must hold at every moment; tests and the demo call this constantly */
@@ -311,12 +495,41 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
         if (ps.filter(p => LIVE_PAY.has(p.status)).length > 1) bad.push(`${o.id} has two live payments`);
         if (o.status === 'done' && ps.filter(p => p.status === 'paid').length !== 1) bad.push(`${o.id} done without exactly one payment`);
       }
+      const per = {}; for (const o of S.orders.values()) if (o.service && o.at !== null && o.status !== 'cancelled') per[o.at] = (per[o.at] || 0) + 1;
+      for (const at in per) if (per[at] > room()) bad.push(`window ${at} has ${per[at]} bookings for ${room()} places`);
+      for (const o of S.orders.values()) if (o.lines && o.lines.reduce((n, l) => n + l.amount, 0) !== o.price) bad.push(`${o.id} price does not match its lines`);
       return bad;
     }
-    return { state: S, cfg, addCourier, setOnline, ping, placeOrder, pay, abandon, gateway, reviewTransfer, refunded, rank, answer, advance, cancel, rate, openTicket, reply, closeTicket, courierCard, tick, check, hours, payOf, get now() { return now; } };
+    return { requestCode, verifyCode, saveProfile, setMarketing, forget, setService, setAddon, setExtra, setDiscount, setZone, quote, slots, openNow, book, reschedule, relocate, assign, delay, mark, photo, state: S, cfg, addCourier, setOnline, ping, placeOrder, pay, abandon, gateway, reviewTransfer, refunded, rank, answer, advance, cancel, rate, openTicket, reply, closeTicket, courierCard, tick, check, hours, payOf, get now() { return now; } };
   }
   return { create, CONFIG, METHODS };
 });
+</script><script>/* What Washoo sells, where and when. The control room edits this; nothing here is hard-coded in the screens.
+   `on: false` never reaches a customer. A null price or time means the owner has not decided it yet. */
+(function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.WashooCatalog = make(); })(typeof self !== 'undefined' ? self : this, () => ({
+  services: [
+    { id: 'full', kind: 'wash', inside: true, on: true, name: 'غسيل داخلي وخارجي', price: 150, minutes: 45,
+      includes: ['غسيل العربية من بره بالمية', 'الإزاز من جوه ومن بره', 'الجنوط والكاوتش', 'كنس الأرضيات والكراسي', 'مسح التابلوه والكونسول والأبواب', 'أكياس دواسات وفوّاحة'],
+      excludes: ['غسيل الموتور', 'التلميع وإزالة الخدوش', 'إزالة البقع القديمة من الفرش'],
+      checks: ['الجسم من بره', 'الإزاز من بره', 'الجنوط والكاوتش', 'الأبواب وحلوقها', 'الأرضيات والكراسي', 'التابلوه والكونسول', 'الإزاز من جوه', 'أكياس الدواسات والفوّاحة'] },
+    { id: 'quick', kind: 'wash', inside: false, on: false, name: 'غسيل خارجي سريع', price: null, minutes: null,
+      includes: ['غسيل العربية من بره بالمية', 'الإزاز من بره', 'الجنوط والكاوتش'], excludes: ['أي تنظيف من جوه'],
+      checks: ['الجسم من بره', 'الإزاز من بره', 'الجنوط والكاوتش'] },
+    { id: 'deep', kind: 'wash', inside: true, on: false, name: 'تنظيف داخلي عميق', price: null, minutes: null,
+      includes: ['كنس وتنظيف الأرضيات والسجاد', 'تنظيف الكراسي', 'التابلوه والكونسول والأبواب', 'الإزاز من جوه', 'الشنطة من جوه'], excludes: ['الغسيل من بره'],
+      checks: ['الأرضيات والسجاد', 'الكراسي', 'التابلوه والكونسول', 'الأبواب من جوه', 'الإزاز من جوه', 'الشنطة'] },
+    { id: 'carpet', kind: 'pickup', on: false, name: 'غسيل سجاد ومفروشات', price: null, minutes: null, needs: 'مكان غسيل وتجفيف، وعربية نقل، وسعر المتر، وشاشة استلام وتسليم القطع' },
+    { id: 'oil', kind: 'oil', on: false, name: 'تغيير زيت', price: null, minutes: null, needs: 'فني، ومورّد زيوت وفلاتر، وبيانات موثوقة لكل موديل، وطريقة للتخلص من الزيت القديم' }
+  ],
+  addons: [
+    { id: 'trunk', name: 'تنظيف الشنطة', price: null, on: false },
+    { id: 'seats', name: 'تنظيف الكراسي من البقع', price: null, on: false },
+    { id: 'hair', name: 'إزالة شعر الحيوانات', price: null, on: false }
+  ],
+  sizes: [{ id: 'sedan', name: 'ملاكي', extra: 0 }, { id: 'suv', name: 'SUV أو 4×4', extra: 0 }, { id: 'van', name: '7 راكب أو أكبر', extra: 0 }],
+  zones: [{ id: 'nd', name: 'دمياط الجديدة', on: true }],
+  discount: 0
+}));
 </script><script>/* A street network and travel times. This one is a made-up town plan: swap `build()` for OpenStreetMap data later,
    nothing else changes. Node = {x,y} in metres; edge time in minutes. */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.WashooMap = make(); })(typeof self !== 'undefined' ? self : this, () => {
@@ -389,12 +602,16 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 });
 </script><script>(() => {
   const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const ar = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]), put = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
+  const ar = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]), put = (el, html) => {
+    if (el._h === html) return; const f = el.contains(document.activeElement) && document.activeElement.id, at = el.scrollTop; el._h = html; el.innerHTML = html; el.scrollTop = at;
+    el.querySelectorAll('[data-d]').forEach(i => { i.value = ({ ref: me.ref, tx: me.tx, name: me.login.name, phone: me.login.phone, to: me.login.to, code: me.login.typed })[i.dataset.d] ?? me.d[i.dataset.d] ?? ''; });
+    if (f && $(f)) $(f).focus({ preventScroll: true });
+  };
   const g = WashooMap.build(), R = WashooMap.router(g), rnd = n => Math.floor(Math.random() * n);
   const PAY = { instapay: ['إنستاباي', 'تحوّل وتكتب رقم العملية'], vfcash: ['فودافون كاش', 'تحوّل وتكتب رقم العملية'], cash: ['كاش', 'للمندوب بعد الغسيل'], card: ['بطاقة بنكية', 'فيزا أو ماستركارد أو ميزة'], applepay: ['Apple Pay', 'من الآيفون'], wallet: ['محفظة تانية', 'أورنج أو اتصالات أو وي'], fawry: ['فوري', 'كود وتدفعه من أي فرع'] };
   const STEP = { assigned: 'اتقبل', on_way: 'في الطريق', arrived: 'وصل', washing: 'بيغسل', done: 'خلص' };
   const START = 10 * 3600; let T = START, speed = 20, auto = false, view = 'C0', follow = true;
-  const k = Washoo.create({ eta: (c, o) => R.minutes(c.node, o.place) });
+  const k = Washoo.create({ catalog: WashooCatalog, config: { requireLogin: true }, eta: (c, o) => R.minutes(c.node, o.place) });
   k.tick(T);
   ['كريم', 'محمود', 'أحمد', 'مصطفى', 'يوسف', 'إسلام', 'عمرو'].forEach((name, i) => { k.addCourier({ id: 'C' + i, name, phone: 'رقم تجريبي ' + ar('0' + (i + 1)), node: rnd(g.nodes.length) }, T); k.setOnline('C' + i, true, T); });
   const C = id => k.state.couriers.get(id), O = id => k.state.orders.get(id), name = id => C(id).name;
@@ -410,14 +627,16 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   const there = c => c.route && left(c) === 0;
 
   /* ---- the customer being played ---- */
-  const me = { screen: 'book', node: R.nearest(2300, 1500), key: 'me1', order: null, method: 'instapay', ref: '', err: '', pays: 1, ticket: null, type: 'problem', text: '' }; let n = 1;
+  const draft = () => ({ service: '', addons: [], size: 'sedan', car: '', zone: (k.state.catalog.zones.find(z => z.on) || {}).id, place: R.nearest(2300, 1500), address: '', notes: '', label: '', access: null, at: null });
+  const me = { screen: 'book', step: 'service', day: 0, d: draft(), uid: null, login: {}, key: 'me1', order: null, method: 'instapay', ref: '', err: '', ticket: null, type: 'problem', tx: '', ab: '4', why: '0' }; let n = 1;
+  const acc = () => k.state.customers.get(me.uid) || null, who = () => me.uid || 'guest';
   const mine = () => me.order && O(me.order);
   const manual = o => o.id === me.order && !auto;
 
   /* ---- time ---- */
   let nextOrder = T + 120, wash = new Map(), muteNext = false;
   function world() {
-    if (T > nextOrder && T < START + 11 * 3600) { nextOrder = T + 300 + rnd(700); newOrder('cash'); }
+    if (T > nextOrder) { nextOrder = T + 300 + rnd(700); if (k.openNow()) { const s = rnd(4) ? [] : k.slots(rnd(2)).filter(x => x.left > 1); newOrder('cash', undefined, s.length ? s[rnd(s.length)].at : null); } }
     for (const c of k.state.couriers.values()) { if (c.dead && c.dead <= T) { c.dead = 0; if (c.route) c.route.t0 += T - c.deadAt; } if (!c.dead) k.ping(c.id, T); if (c.route && (c.lock !== c.route.order)) { const p = where(c); c.node = R.nearest(p.x, p.y); c.route = null; } }
     k.tick(T);
     for (const o of k.state.orders.values()) {
@@ -427,72 +646,174 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
       if (o.status === 'offered' && o.mute !== c.id && T > o.offer.until - 24) k.answer(c.id, o.id, true, T);
       if (o.status === 'assigned') { k.advance(c.id, o.id, 'on_way', {}, T); depart(c, o); }
       else if (o.status === 'on_way' && there(c)) { arrive(c, o); k.advance(c.id, o.id, 'washing', {}, T); wash.set(o.id, T + (o.id === me.order ? 300 : 1800 + rnd(1500))); }
-      else if (o.status === 'washing' && T >= (wash.get(o.id) || 0)) { k.advance(c.id, o.id, 'done', { cashCollected: true }, T); }
+      else if (o.status === 'washing' && T >= (wash.get(o.id) || 0)) { o.checks.forEach((x, i) => x.state || k.mark(c.id, o.id, i, 'ok', T)); k.advance(c.id, o.id, 'done', { cashCollected: true }, T); }
     }
   }
   const arrive = (c, o) => { k.advance(c.id, o.id, 'arrived', {}, T); c.node = o.place; c.route = null; };
-  const newOrder = (method, place = rnd(g.nodes.length)) => { const o = k.placeOrder({ key: 'x' + (++n), customer: 'عميل ' + ar(n), place, price: 150 }, T).order; if (method) k.pay({ key: 'xp' + n, order: o.id, method }, T); return o; };
+  const CARS = ['لانسر أسود', 'إلنترا فضي', 'فيرنا أبيض', 'كورولا رمادي', 'تيجو أزرق'];
+  const newOrder = (method, place = rnd(g.nodes.length), at = null) => {
+    const sv = k.state.catalog.services.find(s => s.on) ? k.state.catalog.services.find(s => s.on).id : null, z = k.state.catalog.zones.find(z => z.on); if (!sv || !z) return null;
+    const o = k.book({ key: 'x' + (++n), customer: 'عميل تجريبي ' + ar(n), staff: true, service: sv, size: 'sedan', car: CARS[n % 5], zone: z.id, place, address: 'عنوان تجريبي ' + ar(n), access: 'me', at }, T).order;
+    if (o && method) k.pay({ key: 'xp' + n, order: o.id, method }, T); return o;
+  };
 
   /* ---- customer screen ---- */
-  function customer() {
-    const o = mine(); let h = '';
-    if (me.screen === 'support') return support();
-    if (!o) {
-      const free = k.rank({ place: me.node, passed: [] }), e = free.length ? Math.max(1, Math.round(Math.min(...free.map(r => r.eta)))) : 0;
-      h = `<h2>العربية فين؟</h2><p>دوس على الخريطة وحط العلامة عند عربيتك.</p><p class="card">${free.length ? `أقرب مندوب فاضي على بُعد <b>${ar(e)} دقيقة</b> منك.` : 'كل المناديب مشغولين دلوقتي. تقدر تطلب، وأول واحد يفضى هياخد أوردرك.'}</p><p class="price"><span>غسيل داخلي وخارجي</span><b>١٥٠ جنيه</b></p><button class="big" data-a="order">اطلب واشو</button>`;
-    } else if (o.status === 'unpaid') {
-      const p = k.payOf(o.id).find(p => p.status === 'processing' || p.status === 'review');
-      if (p && p.status === 'processing') h = `<h2>صفحة البنك (تجريبية)</h2><p>هنا بتفتح صفحة شركة الدفع. بيانات البطاقة ما بتعدّيش على واشو أصلًا.</p><button class="big" data-a="bankok" data-p="${p.id}">الدفع نجح</button><div class="row"><button class="alt" data-a="bankno" data-p="${p.id}">البطاقة اترفضت</button><button class="alt" data-a="bankx" data-p="${p.id}">قفلت الصفحة</button></div>`;
-      else if (p) h = `<h2>بنراجع التحويل</h2><p>رقم العملية: <b>${esc(p.ref)}</b></p><p>أول ما نتأكد إنه وصل، هندوّر لك على مندوب. التأكيد من غرفة التحكم.</p>`;
-      else {
-        const t = Washoo.METHODS[me.method].kind === 'transfer';
-        h = `<h2>هتدفع إزاي؟</h2>${me.err ? `<p class="err" role="alert">${me.err}</p>` : ''}<div class="pay" role="radiogroup" aria-label="طريقة الدفع">${Object.entries(PAY).map(([m, [a, b]]) => `<label><input type="radio" name="pm" value="${m}" ${m === me.method ? 'checked' : ''}><span>${a}<small>${b}</small></span></label>`).join('')}</div>${t ? `<p>حوّل <b>١٥٠ جنيه</b> على حساب واشو، وبعدها اكتب رقم العملية. (الحساب لسه هيتحدد)</p><input class="field" id="ref" inputmode="numeric" placeholder="رقم العملية" aria-label="رقم العملية" value="${esc(me.ref)}">` : ''}<button class="big" data-a="pay">${me.method === 'cash' ? 'أكّد، وهدفع كاش' : t ? 'حوّلت، راجعوا' : 'ادفع ١٥٠ جنيه'}</button><button class="alt" data-a="cancel">إلغاء</button>`;
-      }
-    } else if (o.status === 'searching' || o.status === 'offered') h = `<h2>${o.status === 'offered' ? 'لقينا مندوب، مستنيين يقبل' : o.alerted ? 'كل المناديب مشغولين' : 'بندوّر على مندوب'}</h2><p>${o.alerted ? 'أوردرك محفوظ، وأول مندوب يفضى هيتعرض عليه.' : manual(o) && o.status === 'offered' ? 'الأوردر ظاهر دلوقتي عند المندوب. اقبله من شاشته عشان تكمّل التجربة.' : 'مش محتاج تعمل حاجة.'}</p><button class="alt" data-a="cancel">إلغاء الأوردر</button>`;
-    else if (o.status === 'done') h = `<h2>عربيتك نضيفة.</h2>${o.stars ? `<p>شكرًا. تقييمك: ${ar(o.stars)} من ٥</p>` : `<p>الغسيل كان عامل إزاي؟ (٥ أحسن حاجة)</p><div class="row">${[1, 2, 3, 4, 5].map(s => `<button class="alt" data-a="rate" data-s="${s}">${ar(s)}</button>`).join('')}</div>`}<button class="big" data-a="again">أوردر جديد</button>`;
-    else if (o.status === 'cancelled') h = `<h2>الأوردر اتلغى.</h2><p>${k.payOf(o.id).some(p => p.status === 'refund_due') ? 'فلوسك هترجعلك، والطلب ظاهر عند الإدارة.' : k.payOf(o.id).some(p => p.status === 'refunded') ? 'فلوسك رجعت.' : 'ما دفعتش حاجة.'}</p><button class="big" data-a="again">أوردر جديد</button>`;
-    else {
-      const c = C(o.courier), card = k.courierCard(o.id), m = Math.ceil(left(c) / 60), L = ['assigned', 'on_way', 'arrived', 'washing'];
-      const t = c.silent ? 'النت ضعيف عند المندوب' : o.status === 'assigned' ? `${card.name} بيجهّز ويتحرك` : o.status === 'on_way' ? (m ? `${card.name} يوصل بعد ${ar(m)} دقيقة` : `${card.name} وصل عندك`) : o.status === 'arrived' ? `${card.name} عند العربية` : 'بنغسل عربيتك';
-      h = `<h2>${t}</h2>${c.silent ? '<p>ده آخر مكان وصلنا منه. لو فضل قاطع، الأوردر هيروح لمندوب تاني لوحده.</p>' : ''}<ol class="steps">${L.map((s, i) => `<li class="${i <= L.indexOf(o.status) ? 'on' : ''}">${STEP[s]}</li>`).join('')}</ol><div class="card"><h3>${card.name}</h3><p>${card.phone}</p>${me.call ? '<p class="err">مكالمة تجريبية شغالة. في التطبيق الحقيقي هتتصل بجد.</p>' : ''}<div class="row"><button class="alt" data-a="call">${me.call ? 'اقفل المكالمة' : 'اتصل بالمندوب'}</button><button class="alt" data-a="support">كلّم الدعم</button></div></div>${o.status === 'washing' ? '' : '<button class="alt" data-a="cancel">إلغاء الأوردر</button>'}`;
-    }
-    return h;
+  const cat = k.state.catalog, egp = n => `${ar(n).replace('-', '−')} جنيه`, hhmm = t => hm(t).replace(/ [صم]$/, '');
+  const dayName = at => { const d = Math.floor(at / 86400) - Math.floor(T / 86400); return ['النهارده', 'بكرة', 'بعد بكرة'][d] || (d < 0 ? 'يوم سابق' : `بعد ${ar(d)} أيام`); };
+  const win = o => o.at === null ? 'أقرب وقت' : `${dayName(o.at)}، من ${hm(o.at)} لـ ${hm(o.at + 7200)}`;
+  const sel = () => cat.services.find(s => s.id === me.d.service && s.on), on = a => a.filter(x => x.on), q = () => k.quote(me.d);
+  const radio = (name, v, cur, label, small = '') => `<label><input type="radio" id="${name}-${v}" name="${name}" value="${v}" ${v === cur ? 'checked' : ''}><span>${label}${small ? `<small>${small}</small>` : ''}</span></label>`;
+  const head = (n, t) => `<div class="row tight"><button class="alt" data-a="back">رجوع</button><p class="muted">خطوة ${ar(n)} من ٤</p></div><h2>${t}</h2>`;
+  const warn = () => me.err ? `<p class="err" role="alert">${me.err}</p>` : '';
+  const access = { me: 'هكون موجود وأفتحها', other: 'حد تاني هيفتحها' };
+  const field = (id, label, ph, extra = '') => `<label class="lb" for="${id}">${label}</label><input class="field" id="${id}" data-d="${id}" placeholder="${ph}" ${extra}>`;
+  const bill = (lines, total) => `<table class="bill"><tbody>${lines.map(l => `<tr><td>${esc(l.name)}</td><td>${egp(l.amount)}</td></tr>`).join('')}<tr class="sum"><td>المطلوب منك</td><td>${egp(total)}</td></tr></tbody></table>`;
+  const facts = o => [['الخدمة', esc(o.serviceName)], ['العربية', `${esc(o.car)}، ${cat.sizes.find(z => z.id === o.size).name}`], ['المكان', esc(o.address) + (o.notes ? `<br>${esc(o.notes)}` : '')], ...(o.access ? [['العربية تتفتح', access[o.access]]] : []), ['الميعاد', win(o)]];
+  const dl = rows => `<dl>${rows.map(([a, b, go]) => `<div><dt>${a}</dt><dd>${b}</dd>${go ? `<button class="link" data-a="go" data-v="${go}">غيّر</button>` : ''}</div>`).join('')}</dl>`;
+  const payOptions = () => `<div class="pay" role="radiogroup" aria-label="طريقة الدفع">${Object.entries(PAY).map(([m, [a, b]]) => radio('pm', m, me.method, a, b)).join('')}</div>`;
+  const ticketButton = '<button class="alt" data-a="support">كلّم الدعم</button>';
+
+  function stepService() {
+    const list = on(cat.services), s = sel() || list[0];
+    if (!s) return '<h2>الحجز واقف دلوقتي.</h2><p>مفيش خدمة متاحة في الوقت ده. جرّب بعدين، أو كلّم الدعم.</p>';
+    me.d.service = s.id; const adds = on(cat.addons), p = q(), zones = on(cat.zones), busy = k.rank({ place: me.d.place, passed: [] }).length;
+    return `<h2>${list.length > 1 ? 'اختار الخدمة' : s.name}</h2>${list.length > 1 ? `<div class="pay">${list.map(x => radio('sv', x.id, s.id, x.name, `${egp(x.price)}، حوالي ${ar(x.minutes)} دقيقة`)).join('')}</div>` : ''}
+      <p>${zones.length ? `بنيجي لعربيتك في البيت أو الشغل في ${zones.map(z => z.name).join(' و')}. الغسيل بياخد حوالي ${ar(s.minutes)} دقيقة.` : 'الخدمة واقفة في كل المناطق دلوقتي.'}${zones.length && busy ? ` ${ar(busy)} مناديب فاضيين حالًا.` : ''}</p>
+      <h3>هتاخد إيه</h3><ul class="ticks">${s.includes.map(x => `<li>${x}</li>`).join('')}</ul><p class="muted">مش داخل في السعر: ${s.excludes.join('، ')}.</p>
+      ${adds.length ? `<h3>تحب تزوّد؟</h3><div class="pay">${adds.map(a => `<label><input type="checkbox" id="ad-${a.id}" name="ad" value="${a.id}" ${me.d.addons.includes(a.id) ? 'checked' : ''}><span>${a.name}<small>${egp(a.price)}</small></span></label>`).join('')}</div>` : ''}
+      <h3>عربيتك</h3>${chips('car', acc() ? acc().cars.map(c => c.car) : [])}<div class="pick" role="radiogroup" aria-label="حجم العربية">${cat.sizes.map(z => radio('sz', z.id, me.d.size, z.name, z.extra ? `+ ${egp(z.extra)}` : '')).join('')}</div>${field('car', 'النوع واللون', 'مثلًا: إلنترا فضي')}
+      ${warn()}<p class="price"><span>السعر</span><b>${egp(p.total || s.price)}</b></p><button class="big" data-a="next" ${zones.length ? '' : 'disabled'}>كمّل: المكان</button>`;
   }
+  const chips = (kind, list) => list.length ? `<div class="row chips">${list.map((t, i) => `<button class="alt" data-a="use${kind}" data-i="${i}">${esc(t)}</button>`).join('')}</div>` : '';
+  function stepPlace(edit) {
+    const zones = on(cat.zones), places = acc() ? acc().places.map(p => p.label || p.address) : [];
+    return `${edit ? '<h2>تغيير المكان</h2>' : head(2, 'العربية فين؟')}<p>دوس على الخريطة وحط العلامة عند عربيتك، واكتب العنوان.</p>${chips('place', places)}
+      ${zones.length > 1 ? `<div class="pick">${zones.map(z => radio('zn', z.id, me.d.zone, z.name)).join('')}</div>` : `<p class="muted">بنغطي ${zones.map(z => z.name).join('')} بس دلوقتي.</p>`}
+      ${field('address', 'العنوان', 'الشارع ورقم العمارة')}${field('notes', 'حاجة تسهّل الوصول (اختياري)', 'البوابة، الجراج، أو علامة قريبة')}
+      ${edit ? '' : `${field('label', 'اسم للمكان ده (اختياري)', 'البيت، الشغل')}${sel() && sel().inside ? `<h3>مين هيفتح العربية؟</h3><div class="pay">${Object.entries(access).map(([v, l]) => radio('ac', v, me.d.access, l)).join('')}</div>` : ''}`}
+      ${warn()}<button class="big" data-a="${edit ? 'saveplace' : 'next'}">${edit ? 'احفظ المكان' : 'كمّل: الميعاد'}</button>${edit ? '<button class="alt" data-a="noedit">سيبه زي ما هو</button>' : ''}`;
+  }
+  function stepTime(edit) {
+    const list = k.slots(me.day), e = k.rank({ place: me.d.place, passed: [] }), now = k.openNow();
+    return `${edit ? '<h2>تغيير الميعاد</h2>' : head(3, 'نيجي إمتى؟')}${edit ? '' : `<div class="pay">${now ? radio('at', 'now', me.d.at === null ? 'now' : '', 'أقرب وقت', e.length ? `أقرب مندوب على بُعد حوالي ${ar(Math.max(1, Math.round(Math.min(...e.map(r => r.eta)))))} دقيقة` : 'كله مشغول دلوقتي، وهتاخد أول واحد يفضى') : '<p class="muted">الحجز الفوري من ١٠ الصبح لـ ٨ بالليل. احجز ميعاد:</p>'}</div>`}
+      <div class="pick" role="group" aria-label="اليوم">${[0, 1, 2].map(d => `<button class="alt" data-a="day" data-v="${d}" aria-pressed="${d === me.day}">${['النهارده', 'بكرة', 'بعد بكرة'][d]}</button>`).join('')}</div>
+      <div class="pay">${list.filter(s => !s.past).map(s => s.left || (me.edit && mine().at === s.at) ? radio('at', s.at, me.d.at, `من ${hm(s.at)} لـ ${hm(s.until)}`, s.left === 1 ? 'مكان واحد فاضل' : '') : `<p class="full">من ${hm(s.at)} لـ ${hm(s.until)}<small>اتملى</small></p>`).join('') || '<p>مواعيد اليوم ده خلصت. اختار يوم تاني.</p>'}</div>
+      <p class="muted">المندوب بيوصلك جوه الساعتين دول. لو هيتأخر، هتعرف قبلها.</p>${warn()}<button class="big" data-a="${edit ? 'savetime' : 'next'}">${edit ? 'احفظ الميعاد' : 'راجع الطلب'}</button>${edit ? '<button class="alt" data-a="noedit">سيبه زي ما هو</button>' : ''}`;
+  }
+  function stepReview() {
+    const p = q(), f = facts({ ...me.d, serviceName: sel() ? sel().name : '', access: sel() && sel().inside ? me.d.access : null }).map((r, i) => [...r, ['service', 'service', 'place', 'place', 'time'][r[0] === 'الميعاد' ? 4 : i]]);
+    return `${head(4, 'راجع طلبك')}${dl(f)}${p.ok ? bill(p.lines, p.total) : ''}<h3>هتدفع إزاي؟</h3>${payOptions()}<p class="muted">تغيّر الميعاد أو المكان ببلاش لحد ما المندوب يتحرك، وتلغي ببلاش لحد ما الغسيل يبدأ.</p>${warn()}<button class="big" data-a="confirm">${acc() ? `أكّد الطلب، ${egp(p.total || 0)}` : 'كمّل برقمك'}</button>`;
+  }
+  /* ---- login: a code, then a name. Asked for only when it is needed ---- */
+  function login() {
+    const L = me.login, c = acc(), back = '<button class="alt" data-a="lback">رجوع</button>';
+    if (c && (!c.name || !c.phone)) return `<h2>نناديك بإيه؟</h2>${field('name', 'اسمك', 'الاسم', 'autocomplete="name"')}${c.verified === c.phone ? '' : field('phone', 'رقم موبايلك', 'عشان المندوب يعرف يوصلك', 'inputmode="tel" autocomplete="tel"')}<label class="ck"><input type="checkbox" id="mk" ${me.mk ? 'checked' : ''}>ابعتولي عروض واشو (اختياري)</label><p class="muted">بنستخدم بياناتك عشان ننفّذ طلبك بس. العروض مش هتوصلك غير لو علّمت هنا، وتقدر تلغيها من حسابك.</p>${warn()}<button class="big" data-a="profile">كمّل</button>`;
+    if (L.target) return `${back}<h2>اكتب الكود</h2><p>الكود من ٦ أرقام لـ <bdi dir="ltr">${esc(L.target)}</bdi>، وصالح ٥ دقايق.</p><p class="card">كود تجريبي: <b>${ar(L.code)}</b><br>الرسايل لسه مش متوصلة، فالكود ظاهر هنا بدل ما يتبعتلك.</p>${field('code', 'الكود', '٦ أرقام', 'inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}${warn()}<button class="big" data-a="verify">ادخل</button><button class="alt" data-a="resend">ابعت كود جديد</button>`;
+    return `${back}<h2>ادخل برقمك</h2><p>من غير كلمة سر. هنديك كود وتكمّل على طول.</p>${field('to', 'موبايلك أو إيميلك', '01xxxxxxxxx', 'autocomplete="username"')}${warn()}<button class="big" data-a="sendcode">هات الكود</button>`;
+  }
+  function account() {
+    const c = acc(); if (!c) return login();
+    return `<button class="alt" data-a="sback">رجوع</button><h2>${esc(c.name)}</h2><p><bdi dir="ltr">${esc(c.phone)}</bdi>${c.email ? `<br><bdi dir="ltr">${esc(c.email)}</bdi>` : ''}</p>
+      <h3>أماكنك</h3>${c.places.length ? dl(c.places.map(p => [esc(p.label || 'عنوان'), esc(p.address)])) : '<p class="muted">هتتحفظ مع أول طلب.</p>'}<h3>عربياتك</h3>${c.cars.length ? `<p>${c.cars.map(x => esc(x.car)).join('، ')}</p>` : '<p class="muted">هتتحفظ مع أول طلب.</p>'}
+      <label class="ck"><input type="checkbox" id="mk2" ${c.marketing ? 'checked' : ''}>ابعتولي عروض واشو</label>${warn()}<div class="row"><button class="alt" data-a="logout">اخرج</button><button class="alt" data-a="forget">${me.sure ? 'متأكد؟ امسح حسابي' : 'امسح حسابي وبياناتي'}</button></div>`;
+  }
+  const state = o => ({ unpaid: 'مستني الدفع', searching: 'محجوز', offered: 'محجوز', assigned: 'المندوب اتحدد', on_way: 'في الطريق', arrived: 'المندوب وصل', washing: 'بيتغسل', done: 'خلص', cancelled: 'اتلغى' })[o.status];
+  function orders() {
+    const list = me.uid ? [...k.state.orders.values()].filter(o => o.customer === me.uid).reverse() : [];
+    return `<button class="alt" data-a="sback">رجوع</button><h2>طلباتك</h2>${list.length ? list.map(o => `<div class="card"><p><b>${o.serviceName}</b>، ${egp(o.price)}</p><p>${win(o)}<br>${esc(o.car)}، ${esc(o.address)}</p><p class="muted">طلب ${ar(o.id.slice(1))}، ${state(o)}</p><div class="row"><button class="alt" data-a="see" data-o="${o.id}">التفاصيل</button>${['done', 'cancelled'].includes(o.status) ? `<button class="alt" data-a="repeat" data-o="${o.id}">احجز زيه</button>` : ''}</div></div>`).join('') : '<p>لسه مفيش طلبات. أول طلب هيظهر هنا.</p><button class="big" data-a="sback">احجز دلوقتي</button>'}`;
+  }
+  const NEWS = { order_placed: 'الطلب اتسجل', payment_paid: 'الفلوس وصلت', payment_due: 'هتدفع كاش بعد الغسيل', payment_review: 'بنراجع التحويل', assigned: 'المندوب قبل الطلب', on_way: 'المندوب اتحرك', arrived: 'المندوب وصل', washing: 'الغسيل بدأ', done: 'الغسيل خلص', rescheduled: 'الميعاد اتغيّر', moved: 'المكان اتغيّر', late: 'عرفنا إننا هنتأخر', delay_reported: 'المندوب بلّغ عن تأخير', taken_back: 'بندوّر على مندوب تاني', cancelled: 'الطلب اتلغى', refund_due: 'فلوسك هترجع', refunded: 'فلوسك رجعت' };
+  const news = o => `<h3>اللي حصل لحد دلوقتي</h3><ol class="log">${k.state.log.filter(e => e.order === o.id && NEWS[e.type]).map(e => `<li><time>${hm(e.at)}</time><span>${NEWS[e.type]}</span></li>`).join('')}</ol>`;
+  const shots = (o, when, t) => { const p = o.photos.filter(x => x.when === when); return p.length ? `<p>${t}</p><div class="shots">${p.map(x => `<img src="${x.src}" alt="${t}">`).join('')}</div>` : ''; };
+  const report = o => `<h3>اتفحص إيه</h3><ul class="ticks">${o.checks.map(c => `<li class="${c.state === 'ok' ? '' : 'not'}">${esc(c.name)}${c.state === 'ok' ? '' : `: ما اتعملش (${esc(c.state)})`}</li>`).join('')}</ul>${shots(o, 'before', 'قبل الغسيل')}${shots(o, 'after', 'بعد الغسيل')}`;
+  const extra = o => `<button class="alt" data-a="more" aria-expanded="${!!me.more}">${me.more ? 'اخفي التفاصيل' : 'تفاصيل الطلب'}</button>${me.more ? dl(facts(o)) + bill(o.lines, o.price) + news(o) : ''}`;
+  const movable = o => ['unpaid', 'searching', 'offered', 'assigned'].includes(o.status);
+  const change = o => `<div class="row">${movable(o) ? '<button class="alt" data-a="edit" data-v="time">غيّر الميعاد</button><button class="alt" data-a="edit" data-v="place">غيّر المكان</button>' : ''}<button class="alt" data-a="askcancel">إلغاء الطلب</button>${ticketButton}</div>`;
+  const WHY = ['غيّرت رأيي', 'الميعاد ما بقاش مناسب', 'اتأخرتوا', 'السعر'];
+  function lateNote(o) {
+    if (!['searching', 'offered', 'assigned', 'on_way'].includes(o.status)) return '';
+    const a = o.slip ? `المندوب بلّغ: ${esc(o.slip.why)}. ممكن يتأخر حوالي ${ar(o.slip.minutes)} دقيقة.` : '', b = o.late ? (o.late.known ? `هنتأخر عن ميعادك حوالي ${ar(o.late.minutes)} دقيقة. آسفين.` : 'لسه ما لقيناش مندوب لميعادك، وممكن نتأخر. آسفين.') : '';
+    return a || b ? `<div class="err" role="status"><p>${b || a}</p>${movable(o) ? '<p>تقدر تستنى، أو تغيّر الميعاد، أو تلغي ببلاش.</p>' : ''}</div>` : '';
+  }
+  function customer() {
+    const o = mine(); if (me.screen === 'support') return support(); if (me.screen === 'orders') return orders(); if (me.screen === 'account') return account(); if (me.screen === 'login') return login();
+    if (!o) return { service: stepService, place: stepPlace, time: stepTime, review: stepReview }[me.step](false);
+    if (me.edit && movable(o)) return me.edit === 'time' ? stepTime(true) : stepPlace(true);
+    if (me.asking) return `<h2>تلغي الطلب؟</h2><p>الإلغاء ببلاش. ${k.payOf(o.id).some(p => p.status === 'paid') ? 'واللي دفعته هيرجعلك.' : ''}</p><div class="pay">${WHY.map((w, i) => radio('why', String(i), me.why, w)).join('')}</div>${warn()}<button class="big" data-a="cancel">إلغاء الطلب</button><button class="alt" data-a="keep">لأ، سيبه</button>`;
+    const ps = k.payOf(o.id);
+    if (o.status === 'unpaid') {
+      const p = ps.find(p => p.status === 'processing' || p.status === 'review');
+      if (p && p.status === 'processing') return `<h2>صفحة البنك (تجريبية)</h2><p>هنا بتفتح صفحة شركة الدفع بمبلغ ${egp(o.price)}. بيانات البطاقة ما بتعدّيش على واشو أصلًا.</p><button class="big" data-a="bankok" data-p="${p.id}">الدفع نجح</button><div class="row"><button class="alt" data-a="bankno" data-p="${p.id}">البطاقة اترفضت</button><button class="alt" data-a="bankx" data-p="${p.id}">قفلت الصفحة</button></div>`;
+      if (p) return `<h2>بنراجع التحويل</h2><p>رقم العملية: <b>${esc(p.ref)}</b></p><p>أول ما نتأكد إنه وصل، طلبك يتأكد. التأكيد من غرفة التحكم.</p>${extra(o)}${change(o)}`;
+      const t = Washoo.METHODS[me.method].kind === 'transfer';
+      return `<h2>فاضل الدفع</h2><p>مكانك محجوز نص ساعة.</p>${warn()}${payOptions()}${t ? `<p>حوّل <b>${egp(o.price)}</b> على حساب واشو، وبعدها اكتب رقم العملية. (الحساب لسه هيتحدد)</p><input class="field" id="ref" data-d="ref" inputmode="numeric" placeholder="رقم العملية" aria-label="رقم العملية">` : ''}<button class="big" data-a="pay">${me.method === 'cash' ? 'أكّد، وهدفع كاش' : t ? 'حوّلت، راجعوا' : `ادفع ${egp(o.price)}`}</button><button class="alt" data-a="askcancel">إلغاء الطلب</button>`;
+    }
+    if (o.status === 'searching' || o.status === 'offered') {
+      const later = o.at !== null && T < o.at - o.lead * 60;
+      return later ? `<h2>طلبك محجوز.</h2><p class="card"><b>${win(o)}</b><br>المندوب بيتحدد قبل الميعاد بربع ساعة، وهيظهرلك اسمه ورقمه هنا.</p><button class="alt" data-a="jump">للتجربة: قدّم الوقت للميعاد</button>${extra(o)}${change(o)}`
+        : `<h2>${o.status === 'offered' ? 'لقينا مندوب، مستنيين يقبل' : o.alerted ? 'كل المناديب مشغولين' : 'بندوّر على مندوب'}</h2>${lateNote(o)}<p>${o.alerted ? 'طلبك محفوظ، وأول مندوب يفضى هيتعرض عليه.' : manual(o) && o.status === 'offered' ? 'الطلب ظاهر دلوقتي عند المندوب. اقبله من شاشته عشان تكمّل التجربة.' : 'مش محتاج تعمل حاجة.'}</p>${extra(o)}${change(o)}`;
+    }
+    if (o.status === 'done') return `<h2>عربيتك نضيفة.</h2>${report(o)}${o.stars ? `<p>شكرًا. تقييمك: ${ar(o.stars)} من ٥</p>` : `<h3>الغسيل كان عامل إزاي؟</h3><p class="muted">٥ أحسن حاجة</p><div class="row">${[1, 2, 3, 4, 5].map(s => `<button class="alt" data-a="rate" data-s="${s}">${ar(s)}</button>`).join('')}</div>`}<button class="alt" data-a="problem">في مشكلة في الغسيل</button><h3>إيصال طلب ${ar(o.id.slice(1))}</h3>${bill(o.lines, o.price)}<p class="muted">اتدفع ${PAY[ps.find(p => p.status === 'paid').method][0]}.</p><div class="row"><button class="alt" data-a="repeat" data-o="${o.id}">احجز زيه تاني</button><button class="alt" data-a="again">طلب جديد</button></div>`;
+    if (o.status === 'cancelled') return `<h2>الطلب اتلغى.</h2><p>${o.cancel.why === 'no_payment' ? 'عدّت نص ساعة من غير دفع، فالميعاد اتفتح لغيرك.' : o.cancel.by === 'staff' ? `الإدارة لغته${o.cancel.why ? `: ${esc(o.cancel.why)}` : ''}.` : ''} ${ps.some(p => p.status === 'refund_due') ? 'فلوسك هترجعلك، والطلب ظاهر عند الإدارة.' : ps.some(p => p.status === 'refunded') ? 'فلوسك رجعت.' : ps.some(p => p.status === 'review') ? 'لو التحويل وصلنا، هيرجعلك.' : 'ما دفعتش حاجة.'}</p><button class="big" data-a="repeat" data-o="${o.id}">احجز تاني بنفس البيانات</button>${ticketButton}`;
+    const c = C(o.courier), card = k.courierCard(o.id), m = Math.ceil(left(c) / 60), L = ['assigned', 'on_way', 'arrived', 'washing'];
+    const t = c.silent ? 'النت ضعيف عند المندوب' : o.status === 'assigned' ? `${card.name} بيجهّز ويتحرك` : o.status === 'on_way' ? (m ? `${card.name} يوصل بعد ${ar(m)} دقيقة` : `${card.name} وصل عندك`) : o.status === 'arrived' ? `${card.name} عند العربية` : 'بنغسل عربيتك';
+    return `<h2>${t}</h2>${o.status === 'assigned' && o.until ? `<p>هيوصلك قبل ${hm(o.until)}.</p>` : ''}${lateNote(o)}${c.silent ? '<p>ده آخر مكان وصلنا منه. لو فضل قاطع، الطلب هيروح لمندوب تاني لوحده.</p>' : ''}<ol class="steps">${L.map((s, i) => `<li class="${i <= L.indexOf(o.status) ? 'on' : ''}">${STEP[s]}</li>`).join('')}</ol>${o.status === 'washing' ? `<p>${ar(o.checks.filter(x => x.state).length)} من ${ar(o.checks.length)} خطوات فحص خلصت.</p>` : ''}<div class="card"><h3>${card.name}</h3><p>${card.phone}</p>${me.call ? '<p class="err">مكالمة تجريبية. في التطبيق الحقيقي هتتصل بجد.</p>' : ''}<div class="row"><button class="alt" data-a="call">${me.call ? 'اقفل المكالمة' : 'اتصل بالمندوب'}</button>${o.status === 'washing' ? ticketButton : ''}</div></div>${extra(o)}${o.status === 'washing' ? '' : change(o)}`;
+  }
+  const ABOUT = ['جزء ما اتنضفش', 'خدش أو تلف', 'حاجة ناقصة من العربية', 'الفلوس', 'حاجة تانية'];
   function support() {
-    const t = me.ticket && k.state.tickets.get(me.ticket), ST = { open: 'مستنية رد', answered: 'اترد عليك', closed: 'مقفولة' }, TY = { problem: 'مشكلة', idea: 'اقتراح', question: 'سؤال' };
-    if (t) return `<button class="alt" data-a="tback">كل التذاكر</button><h2>تذكرة ${ar(t.id.slice(1))}</h2><p>${TY[t.type]}، ${ST[t.status]}</p><div class="msgs">${t.messages.map(m => `<p class="msg ${m.from === 'customer' ? 'me' : ''}">${esc(m.text)}</p>`).join('')}</div>${t.status === 'closed' ? '' : '<input class="field" id="tx" placeholder="اكتب رسالتك" aria-label="اكتب رسالتك"><button class="big" data-a="treply">ابعت</button>'}`;
-    const all = [...k.state.tickets.values()].filter(t => t.customer === 'me');
-    return `<button class="alt" data-a="sback">رجوع</button><h2>نقدر نساعدك في إيه؟</h2><div class="row" role="group" aria-label="النوع">${Object.entries(TY).map(([v, l]) => `<button class="alt" data-a="ttype" data-v="${v}" aria-pressed="${v === me.type}" style="${v === me.type ? 'background:#DFFF3D' : ''}">${l}</button>`).join('')}</div>${me.err ? `<p class="err" role="alert">${me.err}</p>` : ''}<textarea class="field" id="tx" placeholder="اكتب اللي حصل" aria-label="اكتب اللي حصل"></textarea><button class="big" data-a="topen">افتح تذكرة</button>${all.length ? `<h3>تذاكرك</h3><div class="row">${all.map(t => `<button class="alt" data-a="tsee" data-t="${t.id}">تذكرة ${ar(t.id.slice(1))}: ${ST[t.status]}</button>`).join('')}</div>` : ''}`;
+    const t = me.ticket && k.state.tickets.get(me.ticket), ST = { open: 'مستنية رد', answered: 'اترد عليك', closed: 'مقفولة' }, TY = { problem: 'مشكلة', idea: 'اقتراح', question: 'سؤال' }, o = me.about && O(me.about);
+    if (t) return `<button class="alt" data-a="tback">كل التذاكر</button><h2>تذكرة ${ar(t.id.slice(1))}</h2><p>${TY[t.type]}${t.about ? `: ${t.about}` : ''}${t.order ? `، طلب ${ar(t.order.slice(1))}` : ''}<br>${ST[t.status]}</p><div class="msgs">${t.messages.map(m => `<p class="msg ${m.from === 'customer' ? 'me' : ''}">${esc(m.text)}</p>`).join('')}</div>${warn()}${t.status === 'closed' ? '' : '<input class="field" id="tx" data-d="tx" placeholder="اكتب رسالتك" aria-label="اكتب رسالتك"><button class="big" data-a="treply">ابعت</button>'}`;
+    const all = [...k.state.tickets.values()].filter(t => t.customer === who());
+    return `<button class="alt" data-a="sback">رجوع</button><h2>نقدر نساعدك في إيه؟</h2>${o ? `<p>بخصوص طلب ${ar(o.id.slice(1))}، ${o.serviceName}.</p>` : ''}<div class="pick" role="group" aria-label="النوع">${Object.entries(TY).map(([v, l]) => `<button class="alt" data-a="ttype" data-v="${v}" aria-pressed="${v === me.type}">${l}</button>`).join('')}</div>${me.type === 'problem' && o ? `<div class="pay">${ABOUT.map((a, i) => radio('ab', String(i), me.ab, a)).join('')}</div>` : ''}${warn()}<textarea class="field" id="tx" data-d="tx" placeholder="اكتب اللي حصل" aria-label="اكتب اللي حصل"></textarea><button class="big" data-a="topen">افتح تذكرة</button>${all.length ? `<h3>تذاكرك</h3><div class="row">${all.map(t => `<button class="alt" data-a="tsee" data-t="${t.id}">تذكرة ${ar(t.id.slice(1))}: ${ST[t.status]}</button>`).join('')}</div>` : ''}`;
   }
 
   /* ---- courier screen ---- */
+  const SKIP = ['مقفولة', 'العميل مش عايزها', 'ناقص خامة'], SLOW = ['زحمة', 'الموتسيكل عطل', 'مش لاقي العنوان', 'العميل مش بيرد'];
   function courier() {
     const c = C(view), o = c.lock && O(c.lock), head = `<select id="pick" aria-label="اختار المندوب">${[...k.state.couriers.values()].map(x => `<option value="${x.id}" ${x.id === view ? 'selected' : ''}>${x.name}${x.lock ? ' (معاه أوردر)' : ''}</option>`).join('')}</select><label class="ck"><input type="checkbox" id="auto" ${auto ? 'checked' : ''}>خلّي المندوب يرد لوحده</label>`;
     if (c.dead) return head + '<h2>النت قاطع</h2><p>التطبيق هيكمّل لوحده أول ما النت يرجع.</p>';
     if (!o) return head + `<h2>${c.online ? 'مستني أوردر' : 'مش متاح'}</h2>${c.jobs ? `<p class="num">${ar(c.jobs)}</p><p>أوردرات خلصتها النهارده</p>` : '<p>لسه ما خلصتش أوردرات النهارده.</p>'}${c.online ? `<p class="muted">فاضي من ${ar(Math.floor((T - c.waitingSince) / 60))} دقيقة. كل ما تستنى أكتر، دورك بيقرّب.</p>` : ''}<button class="alt" data-c="${c.online ? 'off' : 'on'}">${c.online ? 'خد راحة' : 'ابدأ الشغل'}</button>`;
-    const p = k.payOf(o.id).find(p => p.status === 'paid'), money = p ? 'مدفوع. ما تاخدش فلوس.' : 'كاش: ١٥٠ جنيه من العميل', man = manual(o);
-    if (o.status === 'offered') return head + `<h2>أوردر جديد</h2><p class="num" id="count">${ar(Math.max(0, Math.ceil(o.offer.until - T)))}</p><p>العربية على بُعد ${ar(Math.max(1, Math.round(o.why.eta)))} دقيقة</p><p>${money}</p>${man ? '<button class="big" data-c="yes">اقبل الأوردر</button><button class="alt" data-c="no">مش هقدر</button><p class="muted">الرفض مش بينقص من دورك. لو ما رديتش، هيروح لغيرك.</p>' : '<p class="muted">بيرد لوحده</p>'}`;
+    const p = k.payOf(o.id).find(p => p.status === 'paid'), money = p ? 'مدفوع. ما تاخدش فلوس.' : `كاش: ${egp(o.price)} من العميل`, man = manual(o);
+    const job = `<div class="card"><p><b>أوردر ${ar(o.id.slice(1))}: ${o.serviceName}</b></p>${o.addons.length ? `<p>زيادة: ${o.addons.map(a => cat.addons.find(x => x.id === a).name).join('، ')}</p>` : ''}<p>${esc(o.car)}، ${cat.sizes.find(z => z.id === o.size).name}</p><p>${esc(o.address)}</p>${o.notes ? `<p>${esc(o.notes)}</p>` : ''}${o.access ? `<p>العميل قال: ${access[o.access]}</p>` : ''}<p>${o.at === null ? `وصّل قبل ${hm(o.until || T + 1800)}` : `الميعاد من ${hm(o.at)} لـ ${hm(o.until)}`}</p><p>${money}</p></div>`;
+    if (o.status === 'offered') return head + `<h2>أوردر جديد</h2><p class="num" id="count">${ar(Math.max(0, Math.ceil(o.offer.until - T)))}</p><p>العربية على بُعد ${ar(Math.max(1, Math.round(o.why.eta)))} دقيقة</p>${job}${man ? '<button class="big" data-c="yes">اقبل الأوردر</button><button class="alt" data-c="no">مش هقدر</button><p class="muted">الرفض مش بينقص من دورك. لو ما رديتش، هيروح لغيرك.</p>' : '<p class="muted">بيرد لوحده</p>'}`;
     const B = { assigned: ['on_way', 'اتحركت'], on_way: ['arrived', 'وصلت'], arrived: ['washing', 'بدأت الغسيل'], washing: ['done', 'خلصت'] }[o.status], far = o.status === 'on_way' && !there(c);
-    return head + `<h2>${o.status === 'on_way' ? (far ? `فاضل ${ar(Math.ceil(left(c) / 60))} دقيقة` : 'وصلت للعربية') : STEP[o.status]}</h2><div class="card"><p>أوردر ${ar(o.id.slice(1))}</p><p>${money}</p></div><p class="muted">مقفول على الأوردر ده. مفيش أوردر تاني هيجيلك غير لما تدوس «خلصت».</p>${man ? `${o.status === 'washing' && !p ? '<label class="ck"><input type="checkbox" id="cash">استلمت ١٥٠ جنيه كاش</label>' : ''}${me.cerr ? `<p class="card" role="alert">${me.cerr}</p>` : ''}<button class="big" data-c="step" data-to="${B[0]}" ${far ? 'disabled' : ''}>${B[1]}</button>` : '<p class="muted">شغال لوحده</p>'}`;
+    const pics = when => `<label class="alt file">صوّر ${when} (${ar(o.photos.filter(x => x.when === (o.status === 'arrived' ? 'before' : 'after')).length)} من ٤)<input type="file" id="shot" accept="image/*" capture="environment"></label>`;
+    return head + `<h2>${o.status === 'on_way' ? (far ? `فاضل ${ar(Math.ceil(left(c) / 60))} دقيقة` : 'وصلت للعربية') : STEP[o.status]}</h2>${job}${!man ? '<p class="muted">شغال لوحده</p>' : `${me.ccall ? '<p class="card">مكالمة تجريبية مع العميل.</p>' : ''}<button class="alt" data-c="call">${me.ccall ? 'اقفل المكالمة' : 'اتصل بالعميل'}</button>
+      ${o.status === 'assigned' || o.status === 'on_way' ? `<div class="row"><select id="slow" aria-label="سبب التأخير">${SLOW.map(x => `<option>${x}</option>`).join('')}</select><button class="alt" data-c="slow">بلّغ إني هتأخر ١٠ دقايق</button></div>${o.slip ? `<p class="muted">العميل عرف: ${o.slip.why}، ${ar(o.slip.minutes)} دقيقة.</p>` : ''}` : ''}
+      ${o.status === 'arrived' ? `<p>صوّر العربية قبل ما تبدأ. الصور بتحميك لو العميل سأل عن خدش.</p>${pics('قبل')}` : ''}
+      ${o.status === 'washing' ? `<h3>قايمة الفحص</h3><ul class="checks">${o.checks.map((x, i) => `<li><label class="ck"><input type="checkbox" id="ck${i}" data-i="${i}" ${x.state === 'ok' ? 'checked' : ''}>${esc(x.name)}</label><select ${x.state === 'ok' ? 'hidden' : ''} data-skip="${i}" id="sk${i}" aria-label="ليه ${esc(x.name)} ما اتعملش"><option value="">ما اتعملش؟</option>${SKIP.map(r => `<option ${x.state === r ? 'selected' : ''}>${r}</option>`).join('')}</select></li>`).join('')}</ul>${pics('بعد')}${p ? '' : `<label class="ck"><input type="checkbox" id="cash" ${me.cash ? 'checked' : ''}>استلمت ${egp(o.price)} كاش</label>`}` : ''}
+      ${me.cerr ? `<p class="card" role="alert">${me.cerr}</p>` : ''}<button class="big" data-c="step" data-to="${B[0]}" ${far ? 'disabled' : ''}>${B[1]}</button>`}<p class="muted">مفيش أوردر تاني هيجيلك غير لما تدوس «خلصت».</p>`;
   }
 
   /* ---- control room ---- */
-  let lastWhy = null;
+  let lastWhy = null; const ui = { filter: 'live', open: null }, PS = { due: 'هيدفع كاش', review: 'تحويل بيتراجع', processing: 'صفحة الدفع مفتوحة', paid: 'مدفوع', failed: 'فشل', expired: 'ما كملش', replaced: 'اتغيّر', void: 'اتلغى', mismatch: 'مبلغ مش مطابق', refund_due: 'لازم يرجع', refunded: 'رجع' };
   const mins = v => ar(v.toFixed(1)).replace('.', '٫');
   function control() {
     if (lastWhy) {
       const { o, list, why } = lastWhy, near = why.nearest;
-      put($('why'), `<p class="say">أوردر ${ar(o.slice(1))} راح لـ${name(why.courier)}. ${why.courier === near.courier ? 'هو الأقرب والدور عليه.' : `${name(near.courier)} أقرب منه بـ${mins(why.eta - near.eta)} دقيقة، بس ${name(why.courier)} ${why.wait - near.wait > why.owed - near.owed ? `مستني من ${ar(Math.round(why.waited))} دقيقة` : 'نصيبه من الأوردرات أقل'}.`}</p><div class="scroll"><table><thead><tr><th>المندوب</th><th>المشوار (دقيقة)</th><th>فاضي من (دقيقة)</th><th>تعويض الانتظار</th><th>تعويض النصيب</th><th>الترتيب</th></tr></thead><tbody>${list.slice(0, 5).map((r, i) => `<tr class="${i ? '' : 'win'}"><td>${name(r.courier)}</td><td>${mins(r.eta)}</td><td>${ar(Math.round(r.waited))}</td><td>${mins(r.wait)}</td><td dir="ltr" style="text-align:right">${mins(r.owed)}</td><td>${r.tooFar ? 'بعيد زيادة' : ar(i + 1)}</td></tr>`).join('')}</tbody></table></div>`);
+      put($('why'), `<p class="say">أوردر ${ar(o.slice(1))} راح لـ${name(why.courier)}. ${why.by === 'staff' ? 'الإدارة اختارته بنفسها.' : why.courier === near.courier ? 'هو الأقرب والدور عليه.' : `${name(near.courier)} أقرب منه بـ${mins(why.eta - near.eta)} دقيقة، بس ${name(why.courier)} ${why.wait - near.wait > why.owed - near.owed ? `مستني من ${ar(Math.round(why.waited))} دقيقة` : 'نصيبه من الأوردرات أقل'}.`}</p><div class="scroll"><table><thead><tr><th>المندوب</th><th>المشوار (دقيقة)</th><th>فاضي من (دقيقة)</th><th>تعويض الانتظار</th><th>تعويض النصيب</th><th>الترتيب</th></tr></thead><tbody>${list.slice(0, 5).map((r, i) => `<tr class="${i ? '' : 'win'}"><td>${name(r.courier)}</td><td>${mins(r.eta)}</td><td>${ar(Math.round(r.waited))}</td><td>${mins(r.wait)}</td><td dir="ltr" style="text-align:right">${mins(r.owed)}</td><td>${r.tooFar ? 'بعيد زيادة' : ar(i + 1)}</td></tr>`).join('')}</tbody></table></div>`);
     } else put($('why'), '<p>أول أوردر جاي حالًا.</p>');
+    const all = [...k.state.orders.values()], F = { live: o => !['done', 'cancelled'].includes(o.status), booked: o => o.at !== null && movable(o), done: o => o.status === 'done', cancelled: o => o.status === 'cancelled' }, count = f => all.filter(F[f]).length;
+    put($('ofilter'), Object.entries({ live: 'شغالة', booked: 'بميعاد', done: 'خلصت', cancelled: 'اتلغت' }).map(([f, t]) => `<button class="alt" data-k="filter" data-v="${f}" aria-pressed="${f === ui.filter}">${t} (${ar(count(f))})</button>`).join(''));
+    const rows = all.filter(F[ui.filter]).sort((a, b) => ui.filter === 'booked' ? a.at - b.at : b.created - a.created).slice(0, 12), nm = o => { const c = k.state.customers.get(o.customer); return esc(c ? c.name : o.customer || 'حساب ممسوح'); };
+    put($('orders'), rows.length ? `<table><thead><tr><th>أوردر</th><th>العميل</th><th>الميعاد</th><th>الحالة</th><th>المندوب</th><th></th></tr></thead><tbody>${rows.map(o => `<tr class="${o.late && F.live(o) ? 'win' : ''}"><td>${ar(o.id.slice(1))}</td><td>${nm(o)}</td><td>${o.at === null ? 'فوري' : `${dayName(o.at)} ${hm(o.at)}`}</td><td>${state(o)}${o.late && F.live(o) ? '، متأخر' : ''}</td><td>${o.courier ? name(o.courier) : 'لسه'}</td><td><button class="link" data-k="open" data-o="${o.id}">افتح</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">مفيش أوردرات هنا.</p>');
+    const s = ui.open && O(ui.open);
+    put($('odetail'), s ? `<div class="card"><h3>أوردر ${ar(s.id.slice(1))}: ${state(s)}</h3>${dl([['العميل', nm(s)], ...facts(s).map(r => r.slice(0, 2)), ['السعر', egp(s.price)], ['الدفع', k.payOf(s.id).map(p => `${PAY[p.method][0]}: ${PS[p.status]}`).join('<br>') || 'لسه'], ...(s.slip ? [['تأخير', `${esc(s.slip.why)}، ${ar(s.slip.minutes)} دقيقة`]] : []), ...(s.cancel ? [['الإلغاء', `${{ customer: 'العميل', staff: 'الإدارة', system: 'النظام' }[s.cancel.by]}${s.cancel.why ? `: ${s.cancel.why === 'no_payment' ? 'ما دفعش في نص ساعة' : esc(s.cancel.why)}` : ''}`]] : []), ...(s.stars ? [['التقييم', `${ar(s.stars)} من ٥`]] : [])])}${s.status === 'done' ? report(s) : shots(s, 'before', 'قبل الغسيل')}
+      ${s.status === 'searching' ? `<div class="row"><select id="asel" aria-label="اختار مندوب">${[...k.state.couriers.values()].filter(c => c.online && !c.lock).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select><button class="alt" data-k="assign">ابعته للمندوب ده</button></div>` : ''}${F.live(s) ? '<div class="row"><select id="csel" aria-label="سبب الإلغاء"><option>العميل طلب</option><option>مفيش مندوب</option><option>مشكلة في العنوان</option><option>الجو</option></select><button class="alt" data-k="kill">الغي الأوردر</button></div>' : ''}${ui.oerr ? `<p class="err" role="alert">${ui.oerr}</p>` : ''}<button class="alt" data-k="shut">اقفل التفاصيل</button></div>` : '');
+    put($('slots'), [0, 1].map(d => `<h4>${['النهارده', 'بكرة'][d]}</h4><div class="slots">${k.slots(d).map(x => `<p class="${x.past ? 'past' : x.left ? '' : 'none'}">${hhmm(x.at)} – ${hm(x.until)}<b>${x.past ? 'فات' : x.left ? `فاضل ${ar(x.left)}` : 'اتملى'}</b></p>`).join('')}</div>`).join(''));
+    const num = (id, v, l) => `<input class="nb" type="number" min="1" inputmode="numeric" id="${id}" value="${v ?? ''}" aria-label="${l}">`, tog = (id, on) => `<label class="ck"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}>شغّالة</label>`;
+    put($('shop'), `<div class="scroll"><table><thead><tr><th>الخدمة</th><th>السعر</th><th>الدقايق</th><th></th></tr></thead><tbody>${cat.services.map(x => `<tr><td>${x.name}${x.needs ? `<small>محتاجة الأول: ${x.needs}</small>` : ''}</td>${x.kind === 'wash' ? `<td>${num('sp-' + x.id, x.price, 'سعر ' + x.name)}</td><td>${num('sm-' + x.id, x.minutes, 'دقايق ' + x.name)}</td><td>${tog('so-' + x.id, x.on)}</td>` : '<td colspan="3">لسه مش جاهزة</td>'}</tr>`).join('')}${cat.addons.map(x => `<tr><td>إضافة: ${x.name}</td><td>${num('ap-' + x.id, x.price, 'سعر ' + x.name)}</td><td></td><td>${tog('ao-' + x.id, x.on)}</td></tr>`).join('')}${cat.sizes.slice(1).map(x => `<tr><td>فرق حجم: ${x.name}</td><td>${num('ze-' + x.id, x.extra, 'فرق ' + x.name)}</td><td></td><td></td></tr>`).join('')}<tr><td>خصم على كل الطلبات</td><td>${num('disc', cat.discount, 'الخصم')}</td><td></td><td></td></tr>${cat.zones.map(x => `<tr><td>منطقة: ${x.name}</td><td></td><td></td><td>${tog('zo-' + x.id, x.on)}</td></tr>`).join('')}</tbody></table></div>${ui.serr ? `<p class="err" role="alert">${ui.serr}</p>` : ''}`);
+    const people = [...k.state.customers.values()];
+    put($('people'), people.length ? `<div class="scroll"><table><thead><tr><th>العميل</th><th>الموبايل</th><th>غسلات</th><th>دفع</th><th>آخر طلب</th><th>العروض</th></tr></thead><tbody>${people.map(c => { const os = all.filter(o => o.customer === c.id), d = os.filter(o => o.status === 'done'); return `<tr><td>${esc(c.name || 'لسه ما كتبش اسمه')}</td><td><bdi dir="ltr">${esc(c.phone)}</bdi></td><td>${ar(d.length)}</td><td>${egp(d.reduce((a, o) => a + o.price, 0))}</td><td>${os.length ? dayName(os[os.length - 1].created) : 'لسه'}</td><td>${c.marketing ? 'موافق' : 'لأ'}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="muted">لسه محدش سجّل دخول. ادخل من شاشة العميل وهتظهر هنا.</p>');
     const cs = [...k.state.couriers.values()], mx = Math.max(1, ...cs.map(c => c.jobs));
     put($('team'), `<table><thead><tr><th>المندوب</th><th>الحالة</th><th>خلّص</th><th style="width:34%"></th></tr></thead><tbody>${cs.map(c => `<tr><td>${c.name}</td><td>${!c.online ? 'راحة' : c.dead ? 'النت قاطع' : c.lock ? 'مقفول على ' + ar(c.lock.slice(1)) : 'فاضي'}</td><td>${c.jobs ? ar(c.jobs) : 'لسه'}</td><td><div class="bar" style="width:${c.jobs / mx * 100}%"></div></td></tr>`).join('')}</tbody></table>`);
     const ps = [...k.state.payments.values()], A = [];
-    ps.filter(p => p.status === 'review').forEach(p => A.push(`<div class="card"><p><b>${PAY[p.method][0]}</b>: ١٥٠ جنيه، رقم العملية ${esc(p.ref)}</p><div class="row"><button class="alt" data-k="in" data-p="${p.id}">وصل</button><button class="alt" data-k="miss" data-p="${p.id}">ما وصلش</button></div></div>`));
-    ps.filter(p => p.status === 'refund_due').forEach(p => A.push(`<div class="card"><p>فلوس لازم ترجع لعميل: ١٥٠ جنيه، أوردر ${ar(p.order.slice(1))}</p><div class="row"><button class="alt" data-k="back" data-p="${p.id}">رجّعتها</button></div></div>`));
+    ps.filter(p => p.status === 'review').forEach(p => A.push(`<div class="card"><p><b>${PAY[p.method][0]}</b>: ${egp(p.amount)}، رقم العملية ${esc(p.ref)}</p><div class="row"><button class="alt" data-k="in" data-p="${p.id}">وصل</button><button class="alt" data-k="miss" data-p="${p.id}">ما وصلش</button></div></div>`));
+    ps.filter(p => p.status === 'refund_due').forEach(p => A.push(`<div class="card"><p>فلوس لازم ترجع لعميل: ${egp(p.amount)}، أوردر ${ar(p.order.slice(1))}</p><div class="row"><button class="alt" data-k="back" data-p="${p.id}">رجّعتها</button></div></div>`));
     ps.filter(p => p.status === 'mismatch').forEach(p => A.push(`<div class="card"><p>مبلغ مش مطابق في أوردر ${ar(p.order.slice(1))}. راجعه مع شركة الدفع.</p></div>`));
-    k.state.tickets.forEach(t => { if (t.status === 'open') A.push(`<div class="card"><p>تذكرة ${ar(t.id.slice(1))}: ${esc(t.messages[t.messages.length - 1].text)}</p><input class="field" id="r${t.id}" placeholder="اكتب الرد" aria-label="اكتب الرد"><div class="row"><button class="alt" data-k="ans" data-t="${t.id}">ابعت الرد</button><button class="alt" data-k="close" data-t="${t.id}">اقفلها</button></div></div>`); });
+    k.state.tickets.forEach(t => { if (t.status === 'open') A.push(`<div class="card"><p>تذكرة ${ar(t.id.slice(1))}${t.order ? `، أوردر ${ar(t.order.slice(1))}` : ''}${t.about ? `، ${t.about}` : ''}: ${esc(t.messages[t.messages.length - 1].text)}</p><input class="field" id="r${t.id}" placeholder="اكتب الرد" aria-label="اكتب الرد"><div class="row"><button class="alt" data-k="ans" data-t="${t.id}">ابعت الرد</button><button class="alt" data-k="close" data-t="${t.id}">اقفلها</button></div></div>`); });
     put($('todo'), A.join('') || '<p class="muted">مفيش حاجة مستنياك.</p>');
-    const E = { order_placed: 'أوردر جديد', searching: 'بندوّر على مندوب', offered: 'اتعرض على', assigned: 'قبله', on_way: 'اتحرك', arrived: 'وصل', washing: 'بدأ الغسيل', done: 'خلص', declined: 'اعتذر', missed: 'ما ردش، راح لغيره', taken_back: 'النت فضل قاطع، الأوردر اتسحب منه', signal_lost: 'النت قطع عند', signal_back: 'النت رجع عند', cancelled: 'الأوردر اتلغى', no_courier: 'كله مشغول، الأوردر مستني دوره', payment_due: 'هيدفع كاش', payment_review: 'تحويل مستني مراجعة', payment_processing: 'فتح صفحة الدفع', payment_paid: 'الفلوس وصلت', payment_failed: 'الدفع فشل', payment_expired: 'صفحة الدفع اتقفلت', payment_mismatch: 'مبلغ مش مطابق، وقفناه', payment_replaced: 'غيّر طريقة الدفع', transfer_missing: 'التحويل ما وصلش', refund_due: 'لازم نرجّع الفلوس', refunded: 'الفلوس رجعت', ticket_open: 'تذكرة جديدة', ticket_reply: 'رد على تذكرة', ticket_closed: 'تذكرة اتقفلت', rated: 'تقييم جديد' };
+    const E = { order_placed: 'أوردر جديد', searching: 'بندوّر على مندوب', offered: 'اتعرض على', assigned: 'قبله', on_way: 'اتحرك', arrived: 'وصل', washing: 'بدأ الغسيل', done: 'خلص', declined: 'اعتذر', missed: 'ما ردش، راح لغيره', taken_back: 'النت فضل قاطع، الأوردر اتسحب منه', signal_lost: 'النت قطع عند', signal_back: 'النت رجع عند', cancelled: 'الأوردر اتلغى', no_courier: 'كله مشغول، الأوردر مستني دوره', payment_due: 'هيدفع كاش', payment_review: 'تحويل مستني مراجعة', payment_processing: 'فتح صفحة الدفع', payment_paid: 'الفلوس وصلت', payment_failed: 'الدفع فشل', payment_expired: 'صفحة الدفع اتقفلت', payment_mismatch: 'مبلغ مش مطابق، وقفناه', payment_replaced: 'غيّر طريقة الدفع', transfer_missing: 'التحويل ما وصلش', refund_due: 'لازم نرجّع الفلوس', refunded: 'الفلوس رجعت', ticket_open: 'تذكرة جديدة', ticket_reply: 'رد على تذكرة', ticket_closed: 'تذكرة اتقفلت', rated: 'تقييم جديد', late: 'هيتأخر عن ميعاده', delay_reported: 'تأخير بلّغ عنه', rescheduled: 'الميعاد اتغيّر', moved: 'المكان اتغيّر', photo: 'صورة جديدة', customer_new: 'عميل جديد', customer_deleted: 'عميل مسح حسابه', service_changed: 'الخدمات أو الأسعار اتعدّلت' };
     put($('log'), k.state.log.filter(e => E[e.type]).slice(-40).reverse().map(e => `<li><time>${hm(e.at)}</time><span>${e.order ? `أوردر ${ar(e.order.slice(1))}: ` : ''}${E[e.type]}${e.courier ? ` ${name(e.courier)}` : ''}</span></li>`).join(''));
   }
   const hm = t => ar(`${(Math.floor(t / 3600) + 11) % 12 + 1}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}`) + (t % 86400 < 43200 ? ' ص' : ' م');
@@ -515,8 +836,9 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   function rider(c, [x, y], t, fill, ink, edge) { const w = c.measureText(t).width + 18; c.fillStyle = edge; c.fillRect(x - w / 2 - 2, y - 15, w + 4, 30); c.fillStyle = fill; c.fillRect(x - w / 2, y - 13, w, 26); c.fillStyle = ink; c.fillText(t, x, y + 1); }
   function route(c, P, r, col, from) { const i = r.cum.findIndex(v => v > T - r.t0); if (i < 0) return; c.beginPath(); c.moveTo(...P(from)); for (const n of r.path.slice(i)) c.lineTo(...P(g.nodes[n])); c.strokeStyle = col; c.lineWidth = 5; c.stroke(); }
   function maps() {
-    const o = mine(), at = g.nodes[o ? o.place : me.node], c = o && o.courier && o.status !== 'offered' && o.status !== 'done' ? C(o.courier) : null;
+    const o = mine(), at = g.nodes[o && me.edit !== 'place' ? o.place : me.d.place], c = o && o.courier && o.status !== 'offered' && o.status !== 'done' ? C(o.courier) : null;
     const near = [...k.state.couriers.values()].filter(c => c.online && !c.lock && !c.dead), pts = c ? [at, where(c)] : [{ x: at.x - 650, y: at.y - 450 }, { x: at.x + 650, y: at.y + 450 }];
+    $('m1').hidden = !(me.screen === 'book' && (o ? me.edit === 'place' || (!me.edit && !me.asking && ['searching', 'offered', 'assigned', 'on_way', 'arrived', 'washing'].includes(o.status)) : me.step === 'place'));
     draw('m1', false, pts, (x, P) => { if (c && c.route) route(x, P, c.route, '#111', where(c)); if (!o || o.status === 'searching') near.forEach(r => { const [a, b] = P(where(r)); x.fillStyle = '#111'; x.fillRect(a - 8, b - 8, 16, 16); x.fillStyle = '#DFFF3D'; x.fillRect(a - 4, b - 4, 8, 8); }); pin(x, P(at), '#111', '#DFFF3D'); if (c && o.status !== 'arrived' && o.status !== 'washing') rider(x, P(where(c)), c.name, '#DFFF3D', '#111', '#111'); });
     draw('m2', true, [{ x: 0, y: 0 }, { x: g.width, y: g.height }], (x, P) => {
       const live = [...k.state.orders.values()].filter(o => !['done', 'cancelled', 'unpaid'].includes(o.status));
@@ -531,44 +853,115 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   let swapped = 0; const guard = e => { if (performance.now() - swapped < 350) { e.preventDefault(); e.stopPropagation(); } };
   ['v1', 'v2'].forEach(i => $(i).addEventListener('click', guard, true));
   const val = i => { const e = $(i); return e ? e.value : ''; };
-  const ERR = { NO_REF: 'اكتب رقم العملية الأول.', REF_USED: 'رقم العملية ده اتستخدم قبل كده.', EMPTY: 'اكتب رسالتك الأول.' };
+  const ERR = { NO_REF: 'اكتب رقم العملية الأول.', REF_USED: 'رقم العملية ده اتستخدم قبل كده.', EMPTY: 'اكتب رسالتك الأول.', NO_CAR: 'اكتب نوع العربية ولونها عشان المندوب يعرفها.', NO_ADDRESS: 'اكتب العنوان الأول.', NO_ACCESS: 'اختار مين هيفتح العربية.', NO_ZONE: 'المنطقة دي مش متاحة دلوقتي.', BAD_SLOT: 'الميعاد ده فات. اختار ميعاد تاني.', SLOT_FULL: 'الميعاد ده لسه متملي حالًا. اختار ميعاد تاني.', CLOSED: 'الحجز الفوري قفل النهارده. اختار ميعاد.', NO_SERVICE: 'الخدمة دي وقفت. اختار خدمة تانية.', NO_ADDON: 'واحدة من الإضافات وقفت، فشيلناها.', TOO_LATE: 'المندوب اتحرك خلاص. كلّمه أو كلّم الدعم.',
+    BAD_CONTACT: 'اكتب رقم موبايل مصري من ١١ رقم، أو إيميل صحيح.', BAD_PHONE: 'اكتب رقم موبايل مصري من ١١ رقم.', NO_NAME: 'اكتب اسمك الأول.', EXPIRED: 'الكود انتهى. اطلب كود جديد.', LOCKED: 'جرّبت ٥ مرات. اطلب كود جديد.', NO_CODE: 'الكود ده اتستخدم. اطلب كود جديد.', TOO_MANY: 'طلبت أكواد كتير. جرّب بعد ساعة.', HAS_ORDER: 'عندك طلب أو فلوس لسه ما خلصتش. استنى لما تخلص.' };
+  const say = r => r.code === 'WAIT' ? `استنى ${ar(r.seconds)} ثانية واطلب كود جديد.` : r.code === 'WRONG_CODE' ? `الكود غلط. فاضل ${ar(r.left)} محاولات.` : ERR[r.code] || 'حصلت مشكلة. جرّب تاني.';
+  const STEPS = ['service', 'place', 'time', 'review'], WHERE = { NO_CAR: 'service', NO_SERVICE: 'service', NO_SIZE: 'service', NO_ADDON: 'service', NO_ADDRESS: 'place', NO_ACCESS: 'place', NO_ZONE: 'place', BAD_SLOT: 'time', SLOT_FULL: 'time', CLOSED: 'time' };
+  const top = () => { $('cu').scrollTop = 0; if (innerWidth < 1100) scrollTo(0, 0); };
+  const go = step => { me.step = step; top(); };
+  function confirm() {
+    const p = q(); if (!acc() || !acc().name || !acc().phone) { me.screen = 'login'; me.after = 'confirm'; top(); return; }
+    if (!p.ok) { me.err = say(p); if (p.code === 'NO_ADDON') me.d.addons = me.d.addons.filter(a => cat.addons.some(x => x.id === a && x.on)); go(WHERE[p.code] || 'service'); return; }
+    const r = k.book({ ...me.d, key: me.key, customer: me.uid, expect: me.seen }, T); me.screen = 'book';
+    if (r.code === 'PRICE_CHANGED') { me.err = `السعر اتغيّر وبقى ${egp(r.total)}. راجعه وأكّد تاني.`; me.seen = r.total; go('review'); return; }
+    if (!r.ok) { me.err = say(r); go(WHERE[r.code] || 'review'); return; }
+    me.order = r.order.id; me.more = false; if (Washoo.METHODS[me.method].kind !== 'transfer') payNow(); top();
+  }
+  function payNow() { const r = k.pay({ key: me.order + '-' + k.payOf(me.order).length, order: me.order, method: me.method, ref: me.ref }, T); if (!r.ok) me.err = say(r); else me.ref = ''; }
+  function after() { const c = me.after; me.after = null; me.screen = 'book'; if (c === 'confirm') confirm(); else if (c) me.screen = c; }
+  function fresh(o) { me.order = null; me.key = 'me' + (++n); me.call = me.edit = me.asking = false; me.screen = 'book'; me.err = ''; const d = draft(); me.d = o ? { ...d, service: o.service, addons: o.addons.filter(a => cat.addons.some(x => x.id === a && x.on)), size: o.size, car: o.car, zone: o.zone, place: o.place, address: o.address, notes: o.notes, access: o.access } : { ...d, size: me.d.size, car: me.d.car }; me.day = 0; go(o ? 'time' : 'service'); }
   $('cu').addEventListener('click', e => {
-    const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, o = mine(); me.err = '';
-    if (a === 'order') { me.order = k.placeOrder({ key: me.key, customer: 'me', place: me.node, price: 150 }, T).order.id; }
-    else if (a === 'pay') { me.ref = val('ref'); const r = k.pay({ key: me.order + '-' + k.payOf(me.order).length, order: me.order, method: me.method, ref: me.ref }, T); if (!r.ok) me.err = ERR[r.code] || 'حصلت مشكلة. جرّب تاني.'; else me.ref = ''; }
-    else if (a === 'bankok') k.gateway({ event: 'ok' + b.dataset.p, payment: b.dataset.p, result: 'success', amount: 150 }, T);
-    else if (a === 'bankno') { k.gateway({ event: 'no' + b.dataset.p, payment: b.dataset.p, result: 'failed', amount: 150 }, T); me.err = 'البطاقة اترفضت وما اتخصمش حاجة. جرّب طريقة تانية.'; }
+    const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, o = mine(), d = me.d; me.err = '';
+    if (a !== 'forget') me.sure = false;
+    if (a === 'next') {
+      const bad = me.step === 'service' ? !d.car.trim() && 'NO_CAR' : me.step === 'place' ? (!d.address.trim() ? 'NO_ADDRESS' : sel() && sel().inside && !d.access && 'NO_ACCESS') : d.at === null && !k.openNow() && 'CLOSED';
+      if (bad) me.err = say({ code: bad }); else { go(STEPS[STEPS.indexOf(me.step) + 1]); if (me.step === 'review') me.seen = q().total; }
+    }
+    else if (a === 'back') go(STEPS[STEPS.indexOf(me.step) - 1]);
+    else if (a === 'go') go(b.dataset.v);
+    else if (a === 'usecar') { const c = acc().cars[+b.dataset.i]; d.car = c.car; d.size = c.size; $('v1')._h = ''; }
+    else if (a === 'useplace') { const p = acc().places[+b.dataset.i]; Object.assign(d, { place: p.place, zone: p.zone, address: p.address, notes: p.notes, label: p.label }); $('v1')._h = ''; }
+    else if (a === 'day') me.day = +b.dataset.v;
+    else if (a === 'confirm') confirm();
+    else if (a === 'pay') payNow();
+    else if (a === 'bankok') k.gateway({ event: 'ok' + b.dataset.p, payment: b.dataset.p, result: 'success', amount: o.price }, T);
+    else if (a === 'bankno') { k.gateway({ event: 'no' + b.dataset.p, payment: b.dataset.p, result: 'failed', amount: o.price }, T); me.err = 'البطاقة اترفضت وما اتخصمش حاجة. جرّب طريقة تانية.'; }
     else if (a === 'bankx') k.abandon(b.dataset.p, T);
-    else if (a === 'cancel') { k.cancel(me.order, 'customer', T); me.call = false; }
+    else if (a === 'askcancel') me.asking = true;
+    else if (a === 'keep') me.asking = false;
+    else if (a === 'cancel') { const r = k.cancel(me.order, 'customer', T, WHY[+me.why]); if (!r.ok) me.err = 'الغسيل بدأ، فمش هينفع يتلغي من هنا. كلّم الدعم.'; else { me.asking = me.call = false; } }
+    else if (a === 'edit') { me.edit = b.dataset.v; Object.assign(d, { place: o.place, zone: o.zone, address: o.address, notes: o.notes, at: o.at }); me.day = o.at === null ? 0 : Math.max(0, Math.min(2, Math.floor(o.at / 86400) - Math.floor(T / 86400))); top(); }
+    else if (a === 'noedit') me.edit = null;
+    else if (a === 'savetime' || a === 'saveplace') { const r = a === 'savetime' ? (d.at === null ? { code: 'BAD_TIME' } : k.reschedule(o.id, d.at, T)) : k.relocate(o.id, d, T); if (r.ok) me.edit = null; else me.err = r.code === 'BAD_TIME' ? 'اختار ميعاد الأول.' : say(r); if (r.code === 'TOO_LATE') me.edit = null; }
+    else if (a === 'jump') { let i = 0; const until = o.at - o.lead * 60; while (o.status === 'searching' && T < until + 900 && i++ < 20000) { T += T < until - 120 ? 20 : 5; world(); } }
+    else if (a === 'more') me.more = !me.more;
     else if (a === 'rate') k.rate(me.order, +b.dataset.s, T);
-    else if (a === 'again') { me.order = null; me.key = 'me' + (++n); me.call = false; }
+    else if (a === 'again') fresh();
+    else if (a === 'repeat') fresh(O(b.dataset.o));
+    else if (a === 'see') { me.order = b.dataset.o; me.screen = 'book'; me.edit = me.asking = null; me.more = true; top(); }
+    else if (a === 'orders') { me.screen = acc() ? 'orders' : 'login'; if (!acc()) me.after = 'orders'; top(); }
+    else if (a === 'account') { me.screen = acc() ? 'account' : 'login'; if (!acc()) me.after = 'account'; top(); }
     else if (a === 'call') me.call = !me.call;
-    else if (a === 'support') { me.screen = 'support'; me.ticket = null; }
+    else if (a === 'support' || a === 'problem') { me.screen = 'support'; me.ticket = null; me.about = me.order; me.tx = ''; me.type = 'problem'; me.ab = a === 'problem' ? '0' : '4'; top(); }
     else if (a === 'sback') me.screen = 'book';
     else if (a === 'tback') me.ticket = null;
-    else if (a === 'tsee') me.ticket = b.dataset.t;
-    else if (a === 'ttype') { const t = val('tx'); me.type = b.dataset.v; paint(); $('tx').value = t; return; }
-    else if (a === 'topen') { const r = k.openTicket({ key: 't' + k.state.tickets.size, customer: 'me', type: me.type, order: me.order, text: val('tx') }, T); if (r.ok) me.ticket = r.ticket.id; else me.err = ERR[r.code]; }
-    else if (a === 'treply') { if (k.reply(me.ticket, 'customer', val('tx'), T).ok) $('tx').value = ''; }
+    else if (a === 'tsee') { me.ticket = b.dataset.t; me.tx = ''; }
+    else if (a === 'ttype') me.type = b.dataset.v;
+    else if (a === 'topen') { const r = k.openTicket({ key: 't' + k.state.tickets.size, customer: who(), type: me.type, order: me.about, about: me.type === 'problem' && me.about ? ABOUT[+me.ab] : null, text: me.tx }, T); if (r.ok) { me.ticket = r.ticket.id; me.tx = ''; } else me.err = say(r); }
+    else if (a === 'treply') { const r = k.reply(me.ticket, 'customer', me.tx, T); if (r.ok) { me.tx = ''; $('v1')._h = ''; } else me.err = say(r); }
+    else if (a === 'sendcode' || a === 'resend') { const r = k.requestCode(a === 'resend' ? me.login.target : me.login.to, T); if (r.ok) me.login = { to: me.login.to, target: r.target, code: r.code, typed: '' }; else me.err = say(r); $('v1')._h = ''; }
+    else if (a === 'verify') { const r = k.verifyCode(me.login.target, me.login.typed, T); if (!r.ok) me.err = say(r); else { k.state.tickets.forEach(t => { if (t.customer === 'guest') t.customer = r.customer.id; }); me.uid = r.customer.id; me.login = {}; me.mk = false; if (r.customer.name && r.customer.phone) after(); } }
+    else if (a === 'profile') { const r = k.saveProfile(me.uid, me.login, T); if (!r.ok) me.err = say(r); else { k.setMarketing(me.uid, me.mk, T); me.login = {}; after(); } }
+    else if (a === 'lback') { if (me.login.target) me.login = { to: me.login.to }; else { me.screen = 'book'; me.after = null; } }
+    else if (a === 'logout') { me.uid = null; me.d = draft(); fresh(); }
+    else if (a === 'forget') { if (!me.sure) me.sure = true; else { const r = k.forget(me.uid, T); me.sure = false; if (r.ok) { me.uid = null; me.d = draft(); fresh(); } else me.err = say(r); } }
     paint();
   });
-  $('v1').addEventListener('change', e => { if (e.target.name === 'pm') { me.method = e.target.value; me.err = ''; paint(); swapped = 0; const r = document.querySelector('[name=pm]:checked'); if (r) r.focus(); } });
-  $('m1').addEventListener('click', e => { if (mine() || me.screen !== 'book') return; const r = e.currentTarget.getBoundingClientRect(), v = cam.m1; me.node = R.nearest((e.clientX - r.left - r.width / 2) / v.s + v.x, (e.clientY - r.top - r.height / 2) / v.s + v.y); paint(); });
+  $('cu').addEventListener('input', e => { const f = e.target.dataset.d; if (!f) return; if (f === 'ref' || f === 'tx') me[f] = e.target.value; else if (['name', 'phone', 'to'].includes(f)) me.login[f] = e.target.value; else if (f === 'code') me.login.typed = e.target.value; else me.d[f] = e.target.value; });
+  $('v1').addEventListener('change', e => {
+    const { name: f, value: v, checked } = e.target, d = me.d;
+    if (f === 'pm') me.method = v; else if (f === 'sv') { d.service = v; } else if (f === 'sz') d.size = v; else if (f === 'zn') d.zone = v; else if (f === 'ac') d.access = v; else if (f === 'at') d.at = v === 'now' ? null : +v; else if (f === 'why') me.why = v; else if (f === 'ab') me.ab = v;
+    else if (f === 'ad') d.addons = checked ? [...d.addons, v] : d.addons.filter(x => x !== v); else if (e.target.id === 'mk') me.mk = checked; else if (e.target.id === 'mk2') k.setMarketing(me.uid, checked, T); else return;
+    me.err = ''; paint(); swapped = 0;
+  });
+  $('v1').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.dataset.d) { const b = $('v1').querySelector('.big:not([disabled])'); if (b) { swapped = 0; b.click(); } } });
+  $('m1').addEventListener('click', e => { if (me.screen !== 'book' || (mine() ? me.edit !== 'place' : me.step !== 'place')) return; const r = e.currentTarget.getBoundingClientRect(), v = cam.m1; me.d.place = R.nearest((e.clientX - r.left - r.width / 2) / v.s + v.x, (e.clientY - r.top - r.height / 2) / v.s + v.y); paint(); });
   $('co').addEventListener('click', e => {
     const b = e.target.closest('[data-c]'); if (!b) return; const a = b.dataset.c, c = C(view), o = c.lock && O(c.lock); me.cerr = '';
     if (a === 'on' || a === 'off') k.setOnline(view, a === 'on', T);
-    else if (a === 'yes' || a === 'no') { k.answer(view, o.id, a === 'yes', T); if (a === 'no') follow = true; }
-    else if (a === 'step') { const to = b.dataset.to; if (to === 'arrived') arrive(c, o); else { const r = k.advance(view, o.id, to, { cashCollected: !!($('cash') && $('cash').checked) }, T); if (r.ok && to === 'on_way' && !r.repeated) depart(c, o); if (r.code === 'COLLECT_CASH') me.cerr = 'علّم إنك استلمت الكاش الأول.'; } }
+    else if (a === 'yes' || a === 'no') { k.answer(view, o.id, a === 'yes', T); me.cash = me.ccall = false; if (a === 'no') follow = true; }
+    else if (a === 'call') me.ccall = !me.ccall;
+    else if (a === 'slow') k.delay(view, o.id, 10, val('slow'), T);
+    else if (a === 'step') { const to = b.dataset.to; if (to === 'arrived') arrive(c, o); else { const r = k.advance(view, o.id, to, { cashCollected: !!me.cash }, T); if (r.ok && to === 'on_way' && !r.repeated) depart(c, o); if (r.ok) me.ccall = false; me.cerr = { COLLECT_CASH: 'علّم إنك استلمت الكاش الأول.', CHECKLIST: 'كمّل قايمة الفحص الأول. لو حاجة ما اتعملتش، اختار السبب.' }[r.code] || ''; } }
     paint();
   });
-  $('co').addEventListener('change', e => { if (e.target.id === 'pick') { view = e.target.value; follow = false; } if (e.target.id === 'auto') auto = e.target.checked; if (e.target.id !== 'cash') paint(); });
+  /* phone photos are large: keep a small copy only */
+  async function shrink(file) { const i = await createImageBitmap(file), s = Math.min(1, 800 / Math.max(i.width, i.height)), v = document.createElement('canvas'); v.width = i.width * s; v.height = i.height * s; v.getContext('2d').drawImage(i, 0, 0, v.width, v.height); return v.toDataURL('image/jpeg', .75); }
+  $('co').addEventListener('change', e => {
+    const x = e.target, c = C(view), o = c.lock && O(c.lock); me.cerr = '';
+    if (x.id === 'pick') { view = x.value; follow = false; } else if (x.id === 'auto') auto = x.checked; else if (x.id === 'cash') me.cash = x.checked; else if (x.dataset.i) k.mark(view, o.id, +x.dataset.i, x.checked ? 'ok' : null, T); else if (x.dataset.skip) k.mark(view, o.id, +x.dataset.skip, x.value || null, T);
+    else if (x.id === 'shot' && x.files[0]) { const cid = view; shrink(x.files[0]).then(src => { const r = k.photo(cid, o.id, src, T); if (!r.ok) me.cerr = r.code === 'ENOUGH_PHOTOS' ? '٤ صور كفاية.' : 'الصورة اتأخرت والخطوة عدّت.'; }, () => { me.cerr = 'الصورة ما اتفتحتش. جرّب صورة تانية.'; }).then(() => { $('v2')._h = ''; paint(); }); return; } else return;
+    paint(); swapped = 0;
+  });
+  $('ct').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b) return; const a = b.dataset.k; ui.oerr = '';
+    if (a === 'filter') ui.filter = b.dataset.v; else if (a === 'open') ui.open = b.dataset.o; else if (a === 'shut') ui.open = null; else if (a === 'kill') k.cancel(ui.open, 'staff', T, val('csel'));
+    else if (a === 'assign') { const r = k.assign(ui.open, val('asel'), T); if (!r.ok) ui.oerr = { TOO_EARLY: 'لسه بدري. المندوب بيتحدد قبل الميعاد بربع ساعة عشان ما يتقفلش من بدري.', COURIER_BUSY: 'المندوب ده مش متاح دلوقتي.' }[r.code] || 'الأوردر ده مش مستني مندوب.'; } else return;
+    paint(); if (a === 'open') $('odetail').scrollIntoView({ block: 'nearest' });
+  });
+  $('shop').addEventListener('change', e => {
+    const x = e.target, [f, id] = x.id.split('-'), v = x.type === 'checkbox' ? x.checked : x.value === '' ? null : Number(x.value);
+    const r = f === 'sp' ? k.setService(id, { price: v, ...(v ? {} : { on: false }) }, T) : f === 'sm' ? k.setService(id, { minutes: v, ...(v ? {} : { on: false }) }, T) : f === 'so' ? k.setService(id, { on: v }, T) : f === 'ap' ? k.setAddon(id, { price: v, ...(v ? {} : { on: false }) }, T) : f === 'ao' ? k.setAddon(id, { on: v }, T) : f === 'ze' ? k.setExtra(id, v || 0, T) : f === 'zo' ? k.setZone(id, v, T) : k.setDiscount(v || 0, T);
+    ui.serr = r.ok ? '' : { NOT_READY: 'حدد السعر والوقت الأول، وبعدها شغّلها.', BAD_NUMBER: 'اكتب رقم صحيح أكبر من صفر.' }[r.code] || 'مش هينفع.'; $('shop')._h = ''; x.blur(); paint();
+  });
   $('todo').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const { k: a, p, t } = b.dataset; if (a === 'in') k.reviewTransfer(p, true, T); if (a === 'miss') { k.reviewTransfer(p, false, T); if (mine() && k.state.payments.get(p).order === me.order) me.err = 'التحويل ما وصلش عندنا. راجع رقم العملية أو اختار طريقة تانية.'; } if (a === 'back') k.refunded(p, T); if (a === 'ans') k.reply(t, 'staff', val('r' + t), T); if (a === 'close') k.closeTicket(t, T); paint(); });
   $('lab').addEventListener('click', e => {
     const f = (e.target.closest('[data-f]') || { dataset: {} }).dataset.f; if (!f) return; let s = '';
-    const online = (o, key, m = 'card') => k.pay({ key, order: o.id, method: m }, T).payment, ok = (p, ev, amount = 150) => k.gateway({ event: ev, payment: p.id, result: 'success', amount }, T), id = 'f' + (++n);
+    const probe = k.state.catalog.services.some(x => x.on) && k.state.catalog.zones.some(x => x.on); if (!probe) { $('labout').textContent = 'شغّل خدمة ومنطقة واحدة على الأقل الأول.'; return; }
+    const online = (o, key, m = 'card') => k.pay({ key, order: o.id, method: m }, T).payment, ok = (p, ev, amount = O(p.order).price) => k.gateway({ event: ev, payment: p.id, result: 'success', amount }, T), id = 'f' + (++n);
     if (f === 'tap') { const o = newOrder(); let p; for (let i = 0; i < 10; i++) p = online(o, id + i); ok(p, id); s = `١٠ ضغطات، واتسجل ${ar(k.payOf(o.id).length)} دفعة بس.`; }
     if (f === 'bank') { const o = newOrder(), p = online(o, id); ok(p, id); const r = ok(p, id); s = r.repeated ? 'الرد التاني اتعرف إنه مكرر واتجاهلناه. الأوردر مدفوع مرة واحدة.' : 'خطأ: الرد اتحسب مرتين.'; }
-    if (f === 'amount') { const o = newOrder(), p = online(o, id), r = ok(p, id, 15); s = r.code === 'AMOUNT_MISMATCH' ? 'البنك قال ١٥ جنيه والمفروض ١٥٠. الأوردر وقف وراح لـ«محتاج قرار منك».' : 'خطأ: المبلغ عدّى.'; }
+    if (f === 'amount') { const o = newOrder(), p = online(o, id), r = ok(p, id, 15); s = r.code === 'AMOUNT_MISMATCH' ? `البنك قال ١٥ جنيه والمفروض ${egp(o.price)}. الأوردر وقف وراح لـ«محتاج قرار منك».` : 'خطأ: المبلغ عدّى.'; }
     if (f === 'late') { const o = newOrder(), p = online(o, id); k.abandon(p.id, T); const q = online(o, id + 'b', 'applepay'); ok(q, id + 'b'); ok(p, id); s = `الدفعة الأولى وصلت متأخر، فاتحولت لـ${p.status === 'refund_due' ? '«لازم ترجع للعميل»' : p.status}. الأوردر ماشي عادي.`; }
     if (f === 'ten') { for (let i = 0; i < 10; i++) newOrder('cash'); k.tick(T); const bad = k.check(); const w = [...k.state.orders.values()].filter(o => o.status === 'searching').length; s = bad.length ? 'خطأ: ' + bad[0] : `مفيش مندوب معاه أوردرين. ${ar(w)} أوردر مستنيين دورهم بالترتيب.`; }
     if (f === 'net') { const o = [...k.state.orders.values()].find(o => o.status === 'on_way' && !C(o.courier).dead); if (!o) s = 'مفيش مندوب في الطريق دلوقتي. استنى شوية وجرّب تاني.'; else { const c = C(o.courier); c.deadAt = T; c.dead = T + 700; s = `النت قطع عند ${c.name}. لو فضل قاطع ٥ دقايق، أوردر ${ar(o.id.slice(1))} هيروح لغيره لوحده. تابع السجل.`; } }
@@ -583,17 +976,18 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   /* ---- loop ---- */
   const typing = el => el.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'radio' && document.activeElement.type !== 'checkbox';
   function paint(soft) {
+    if (soft && down) return;                     // never swap a button from under a finger
     const o = mine(); if (follow && o && o.courier) view = o.courier; if (o && o.status === 'done') follow = true;
     const a = $('v1')._h, b = $('v2')._h; if (!soft || !typing($('v1'))) put($('v1'), customer());
-    if (!soft || !(typing($('v2')) || ($('cash') && $('cash').checked))) put($('v2'), courier());
+    if (!soft || !typing($('v2'))) put($('v2'), courier());
     if (!soft && (a !== $('v1')._h || b !== $('v2')._h)) swapped = performance.now();
     const last = [...k.state.log].reverse().find(e => e.type === 'offered'); if (last && O(last.order).offer && O(last.order).courier) { const w = O(last.order); lastWhy = { o: w.id, list: w.offer.ranking, why: w.why }; }
-    if (!soft || !typing($('todo'))) control();
+    if (!soft || !typing($('ct'))) control();
     const tab = (t, base, mark) => { const b = document.querySelector(`[data-t=${t}]`), x = base + (mark ? ` (${mark})` : ''); if (b.textContent !== x) b.textContent = x; };
     tab('co', 'المندوب', o && o.courier && manual(o) && o.status !== 'done' ? 'دورك' : ''); tab('ct', 'التحكم', $('todo').querySelector('.card') ? 'قرار' : '');
-    $('clock').textContent = hm(T);
+    $('clock').textContent = hm(T); $('acct').textContent = acc() && acc().name ? 'حسابي' : 'دخول';
   }
-  let prev = 0, slow = 0;
+  let prev = 0, slow = 0, down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => setTimeout(() => { down = false; }, 60), true);
   function frame(t) {
     const dt = Math.min(.1, (t - prev) / 1000 || 0); prev = t; const o = mine(), wait = o && o.status === 'offered' && manual(o);
     T += dt * (wait ? Math.min(1, speed) : speed); world(); maps(); if (t - slow > 250) { slow = t; paint(true); } requestAnimationFrame(frame);
