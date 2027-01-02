@@ -1,0 +1,14 @@
+@font-face{font-family:Rakkas;src:url(fonts/rakkas.woff2);font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/lalezar.woff2);font-display:swap}
+@font-face{font-family:Ruqaa;src:url(fonts/ruqaa.woff2);font-display:swap}
+@font-face{font-family:Readex;font-weight:160 700;src:url(fonts/readex.woff2);font-display:swap}
+:root{--lime:#D6EE3C;--ink:#16130E;--red:#E0341F;--sea:#12A099;--deep:#0B5F62;--paper:#FBFAF2;--sand:#E9C46A;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--lime);color:var(--ink);font:400 17px/1.75 Readex,Tahoma,sans-serif;color-scheme:light;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2{font-family:Rakkas,Tahoma,serif;font-weight:400;line-height:1.35}
+h2{font-size:clamp(44px,6.4vw,88px)}h3{font-size:22px;font-weight:700;line-height:1.5}svg,video,img{display:block;max-width:100%}
+a{color:inherit}:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.band{padding:clamp(56px,7vw,104px) var(--pad)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:6px 34px;border:0;background:var(--red);color:#fff;font:700 19px/1.4 Readex,Tahoma,sans-serif;text-decoration:none;cursor:pointer;box-shadow:6px 6px 0 var(--ink)}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
