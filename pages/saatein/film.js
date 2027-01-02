@@ -53,12 +53,12 @@ function frame(t,W,H){
  }else{/* التذكرة */
   const u=t-19.5;o+=rect(0,0,W,H,C.lime)+rays(cx,P?560:H/2,1600,C.lime,'#C4DB2E',24,u*.08);
   if(P){o+=pop('عرض الافتتاح',cx,290,104,19.6,C.paper,C.red)+pop('١٥٠ جنيه',cx,450,170,20.3,C.paper);
-   o+=txt('غسيل داخلي وخارجي',cx,545,50,C.ink,'font-weight="700"','Readex')+txt('+ أكياس دواسات وحافظات وفوّاحة',cx,605,36,C.ink,'font-weight="600"','Readex');
+   o+=txt('غسيل داخلي وخارجي',cx,545,50,C.ink,'font-weight="700"','Readex')+txt('+ أكياس دواسات وفوّاحة',cx,605,36,C.ink,'font-weight="600"','Readex');
    o+=rect(0,1010,W,270,C.ink)+at(mix(-700,90,out(seg(u,.2,1))),1030-800*.5,.5,bike(mix(-700,0,out(seg(u,.2,1))),1));
    o+=u>1.9?txt('واتساب',cx,1080,38,C.lime,'font-weight="600"','Readex')+`<text x="${cx}" y="1150" font-size="66" font-weight="700" font-family="Readex" fill="${C.paper}" text-anchor="middle">01033236699</text>`:'';
   }else{const q=W*.68;o+=rect(0,g,W,H-g,C.ink)+at(mix(-700,20,out(seg(u,.2,1))),g+16-800*.54,.54,bike(mix(-700,0,out(seg(u,.2,1))),1));
    o+=pop('عرض الافتتاح',q,130,88,19.6,C.paper,C.red)+pop('١٥٠ جنيه',q,290,160,20.3,C.paper);
-   o+=txt('غسيل داخلي وخارجي',q,375,44,C.ink,'font-weight="700"','Readex')+txt('+ أكياس دواسات وحافظات وفوّاحة',q,430,32,C.ink,'font-weight="600"','Readex');
+   o+=txt('غسيل داخلي وخارجي',q,375,44,C.ink,'font-weight="700"','Readex')+txt('+ أكياس دواسات وفوّاحة',q,430,32,C.ink,'font-weight="600"','Readex');
    if(u>1.9)o+=rect(q-270,470,540,104,C.ink,52)+`<text x="${q}" y="541" font-size="54" font-weight="700" font-family="Readex" fill="${C.lime}" text-anchor="middle">01033236699</text>`+txt('احجز على واتساب. دمياط الجديدة.',q,625,28,C.ink,'font-weight="600"','Readex')}
  }
  const j=Math.floor(t*8);/* حبر الطباعة بيتهز سنة صغيرة */

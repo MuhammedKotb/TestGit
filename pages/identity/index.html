@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>هوية واشو</title>
+<meta name="claude:search" content="Brand identity sheet for Washoo (واشو), a mobile car wash on a motorcycle. Shows the approved logo where the two letters o are the motorcycle wheels, the small refinements beside the original, its versions and sizes, the blue, lime and navy palette, and the logo on the bike and shirts.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@font-face{font-family:Readex;src:url(readex.woff2);font-weight:160 700}
+:root{--b:#1B3CFF;--l:#E6FF4A;--n:#0B1030;--f:#F2F5FF;color-scheme:light}*{box-sizing:border-box;min-width:0;margin:0}
+body{font:500 17px/1.7 Readex,Tahoma,sans-serif;color:var(--n);background:var(--f);overflow-x:clip}svg{display:block;width:100%;height:auto}
+section{padding:clamp(56px,7vw,96px) max(20px,calc((100% - 1160px)/2))}h1,h2{font-weight:700;line-height:1.3}h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:32px}
+.hero{background:var(--b);color:#fff;min-height:min(92svh,820px);display:flex;flex-direction:column;justify-content:center;gap:clamp(44px,7vw,84px)}.hero p{font-size:20px;max-width:34em;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:end}.two p{margin-top:22px}.two ul{padding-inline-start:20px;margin-top:22px}
+.v{padding:0;display:grid;grid-template-columns:repeat(3,1fr)}.v div{display:grid;place-items:center;aspect-ratio:4/3;padding:15%}.v div:first-child,.v div:nth-child(5){padding:12%}
+.sz{display:flex;flex-wrap:wrap;align-items:end;gap:28px 56px;direction:ltr}.sz figure{margin:0}.sz figcaption{direction:rtl;font-size:15px;margin-top:12px}
+.c{padding:0;display:grid;grid-template-columns:5fr 3fr 2fr 2fr}.c div{padding:28px 24px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}.c b{font-size:22px}.c span{direction:ltr;text-align:right;font-size:16px}
+.bk{background:#D6DEFF;padding-bottom:0}.bk svg{max-width:980px;margin:auto}.sh{background:#fff}.sh .two{align-items:start}.sh svg{max-width:420px;margin:auto}
+@media(max-width:700px){.two{grid-template-columns:1fr}.v{grid-template-columns:1fr 1fr}.c{grid-template-columns:1fr 1fr}.c div{min-height:180px}.sh .two{grid-template-columns:1fr 1fr;gap:12px}}
+</style></head><body>
+<section class="hero"><div data-l="#fff,#E6FF4A"></div><div><h1>حرفين الـoo هما الموتسيكل.</h1><p>الاسم نفسه بقى مغسلة ماشية: عجلتين، وخزان مية راكب ورا، وفانوس قدام.</p></div></section>
+<section><h2>نفس اللوجو، متظبّط</h2><div class="two"><div><div data-l="#0B1030,#1B3CFF,orig"></div><p>الأصلي</p></div><div><div data-l="#0B1030,#1B3CFF"></div><p><b>بعد التظبيط</b></p></div></div>
+<ul style="margin-top:28px;padding-inline-start:22px"><li>الخزان والنقطة أكبر، عشان الخدمة تبان من بعيد.</li><li>الدركسيون أتخن، فمايضيعش في الطباعة الصغيرة.</li><li>جسم الموتسيكل أخف من تحت، فبقى موتسيكل أوضح.</li></ul></section>
+<section class="v"><div style="background:#E6FF4A" data-l="#0B1030,#1B3CFF"></div><div style="background:#1B3CFF" data-m="#fff,#E6FF4A"></div><div style="background:#0B1030" data-a="#fff,#E6FF4A"></div><div style="background:#fff" data-a="#1B3CFF,#0B1030"></div><div style="background:#0B1030" data-l="#fff,#E6FF4A"></div><div style="background:#E6FF4A" data-m="#0B1030,#1B3CFF"></div></section>
+<section><h2>من اليافطة لأيقونة الموبايل</h2><div class="sz"><figure><div style="width:min(300px,80vw)" data-l="#0B1030,#1B3CFF"></div><figcaption>كامل</figcaption></figure><figure><div style="width:130px" data-l="#0B1030,#1B3CFF,small"></div><figcaption>صغير، من غير النقطة</figcaption></figure><figure><div style="width:56px" data-m="#0B1030,#1B3CFF"></div><figcaption>الرمز</figcaption></figure><figure><div style="width:28px" data-m="#0B1030,#1B3CFF,small"></div><figcaption>أصغر مقاس</figcaption></figure></div></section>
+<section class="c"><div style="background:#1B3CFF;color:#fff"><b>أزرق واشو</b><span>#1B3CFF</span></div><div style="background:#E6FF4A"><b>ليموني</b><span>#E6FF4A</span></div><div style="background:#0B1030;color:#fff"><b>كحلي</b><span>#0B1030</span></div><div><b>أبيض مزرق</b><span>#F2F5FF</span></div></section>
+<section class="bk"><h2>على الموتسيكل</h2><div id="bk"></div></section>
+<section class="sh"><h2>على الفريق</h2><div class="two"><div id="s1"></div><div id="s2"></div></div></section>
+<script src="logo.js"></script><script src="art.js"></script><script>{
+for(const [k,f] of [['l',logo],['m',mark],['a',arabic]])for(const e of document.querySelectorAll(`[data-${k}]`)){const [c,a,o]=e.dataset[k].split(',');e.innerHTML=f(c,a,o?{[o]:1}:{})}
+bk.innerHTML=bike();s1.innerHTML=shirt('#0B1030',put(mark('#fff','#E6FF4A'),300,130,84,69));s2.innerHTML=shirt('#1B3CFF',put(logo('#fff','#E6FF4A'),118,160,264,80)+'<text x="250" y="292" text-anchor="middle" direction="rtl" font-family="Readex" font-weight="700" font-size="27" fill="#fff">المغسلة جاية لك</text>');
+}</script></body></html>
